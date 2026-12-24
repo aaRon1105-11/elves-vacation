@@ -73,7 +73,7 @@
   "by": "Rohit Sharma",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Cenotaphs_and_the_interior_of_the_tomb_of_Itimad-ud-Daulah.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Itimad-ud-Daulah%E2%80%99s_Tomb.jpg",
   "at": "centre"
  },
  "agra-mehtab-bagh": {
@@ -109,7 +109,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Petha_kesari.JPG",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Petha"
  },
  "amritsar-golden-temple": {
   "by": "Shagil Kannur",
@@ -152,6 +153,14 @@
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Wagah_Border,_Attari,_Amritsar_-_panoramio.jpg",
   "at": "centre"
+ },
+ "amritsar-hall-bazaar": {
+  "by": "Unknown author Unknown author",
+  "licence": "Public domain",
+  "licenceUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Hall_Gate.jpg",
+  "at": "centre",
+  "shows": "Hall Gate, in an old photo"
  },
  "amritsar-kesar-da-dhaba": {
   "by": "Commanderchinu",
@@ -230,6 +239,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Gardens_at_Parmarth_Niketan,_Muni_Ki_Reti,_Rishikesh.jpg",
   "at": "centre"
  },
+ "rishikesh-chaurasi-kutia": {
+  "by": "Sumita Roy Dutta",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Meditation_chambers_at_the_old_Maharishi_Mahesh_Yogi_Ashram,_now_in_ruins,_Muni_Ki_Reti_DSCN9892.jpg",
+  "at": "centre"
+ },
  "rishikesh-ram-jhula": {
   "by": "Asis K. Chatterjee",
   "licence": "CC BY-SA 2.0",
@@ -258,12 +274,21 @@
   "page": "https://commons.wikimedia.org/wiki/File:The_Hanging_Bridge_in_Rishikesh(Janki_Jhula).jpg",
   "at": "centre"
  },
+ "rishikesh-chotiwala": {
+  "by": "Ankur P",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%275%27_A_vegetarian_thali,_traditional_style_of_serving_a_meal_in_India.jpg",
+  "at": "centre",
+  "shows": "A thali"
+ },
  "varanasi-dashashwamedh-ghat": {
-  "by": "Saaremees",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Dasaswamedh_ghat-varanasi_india-andres_larin.jpg",
-  "at": "centre"
+  "by": "Arian Zwegers",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:(An)_aarti_puja_at_Varanasi,_India_2013.jpg",
+  "at": "centre",
+  "shows": "The evening aarti"
  },
  "varanasi-assi-ghat": {
   "by": "Titodutta",
@@ -312,7 +337,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Rajasthani_Raj_Kachori.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Kachori"
  },
  "jaipur-amber-fort": {
   "by": "Jakub Hałun",
@@ -356,12 +382,21 @@
   "page": "https://commons.wikimedia.org/wiki/File:Birla_Mandir_Jaipur_(2022-07).jpg",
   "at": "centre"
  },
+ "jaipur-bapu-bazaar": {
+  "by": "Ninara",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bazaar_in_Jaipur.jpg",
+  "at": "centre",
+  "shows": "A bazaar in Jaipur"
+ },
  "jaipur-rawat-kachori": {
   "by": "PabIoChocobar",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Jodhpuri_Kanda(Pyaaz)_Kachori_with_tamarind_chutney.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Pyaaz kachori"
  },
  "jaisalmer-fort": {
   "by": "Gérard Janot",
@@ -399,10 +434,10 @@
   "at": "centre"
  },
  "jaisalmer-sam-sand-dunes": {
-  "by": "Dinesh Valke from Thane, India",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Camels_at_Sam_sand_dunes,_Jaisalmer_(44753465845).jpg",
+  "by": "Vijay.dhankahr28",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Sam_Sand_Dunes.jpg",
   "at": "centre"
  },
  "jaisalmer-anchal-sweets": {
@@ -410,7 +445,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Laddu_Sweet.JPG",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Laddoos"
  },
  "udaipur-city-palace": {
   "by": "Henrik Bennetsen",
@@ -431,7 +467,8 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vegetarian_Curry.jpeg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "A thali"
  },
  "udaipur-saheliyon-ki-bari": {
   "by": "Jstplace",
@@ -461,6 +498,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bagore_ki_Haveli,_Rajasthan.jpg",
   "at": "centre"
  },
+ "udaipur-hathi-pol-bazaar": {
+  "by": "JJ Jones",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Udaipur,_Rajasthan,_India_-_panoramio_(1).jpg",
+  "at": "centre",
+  "shows": "A market in Udaipur"
+ },
  "bhuj-aina-mahal": {
   "by": "Nizil Shah",
   "licence": "CC BY-SA 3.0",
@@ -489,6 +534,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hamirsar_Lake_Bhuj_2013-08-01_00-20.jpg",
   "at": "centre"
  },
+ "bhuj-bhujodi-village": {
+  "by": "Jdgoswami",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Vandemataram_Memorial.jpg",
+  "at": "centre",
+  "shows": "Vande Mataram Memorial, Bhujodi"
+ },
  "bhuj-bhujiyo-hill": {
   "by": "Prabhat",
   "licence": "CC BY-SA 3.0",
@@ -496,18 +549,27 @@
   "page": "https://commons.wikimedia.org/wiki/File:Dungar_of_bhuj.jpg",
   "at": "centre"
  },
+ "bhuj-white-rann-dhordo": {
+  "by": "Kaushik Patel from Mehsana, India",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kutch_White_Rann_Tents_(8335851293).jpg",
+  "at": "centre",
+  "shows": "Tents at the White Rann"
+ },
  "bhuj-binharif-dabeli": {
   "by": "Kanikatwl",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Daabeli.JPG",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Dabeli"
  },
  "mumbai-gateway-of-india": {
-  "by": "iMahesh",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background.jpg",
+  "by": "Mrunalithakore",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gate_away_of_le_Mumbai.JPG",
   "at": "centre"
  },
  "mumbai-elephanta-caves": {
@@ -532,17 +594,17 @@
   "at": "centre"
  },
  "mumbai-haji-ali-dargah": {
-  "by": "Suraj Digrase",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:Haji_Ali_Dargah_(64885).jpg",
+  "by": "Ankit.minglani",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:God_is_everywhere.jpg",
   "at": "centre"
  },
  "mumbai-marine-drive": {
-  "by": "Dr Vikramjit Kakati",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Marine_Lines_Mumbai_2021.jpg",
+  "by": "Dennis G. Jarvis",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:India-7779_-_Flickr_-_archer10_(Dennis).jpg",
   "at": "centre"
  },
  "mumbai-girgaon-chowpatty": {
@@ -557,7 +619,8 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Pakistani_Food_Beef_Kabobs.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Seekh kebab"
  },
  "goa-immaculate-conception": {
   "by": "Sailko",
@@ -602,18 +665,19 @@
   "at": "centre"
  },
  "goa-mapusa-market": {
-  "by": "Fredericknoronha",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Textile_shop_in_Mapusa_market,_Goa,_India.JPG",
+  "by": "Aaron C",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cloth_on_Sale_at_Mapusa_Friday_Market_Final.jpg",
   "at": "centre"
  },
  "goa-viva-panjim": {
-  "by": "Scott Dexter from Brooklyn, US",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "page": "https://commons.wikimedia.org/wiki/File:India,_Day_12_(3415352659).jpg",
-  "at": "centre"
+  "by": "Nima Sareh",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambotic.jpg",
+  "at": "centre",
+  "shows": "Ambotic, a Goan curry"
  },
  "gokarna-mahabaleshwar-temple": {
   "by": "Nvvchar",
@@ -621,6 +685,14 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Main_entry_to_the_Mahabaleshwar_Temple_at_Gokaran.jpg",
   "at": "centre"
+ },
+ "gokarna-maha-ganapati-temple": {
+  "by": "Deepak Patil",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Stone_carving_in_a_Gokarna_Temple_-_panoramio.jpg",
+  "at": "centre",
+  "shows": "Carvings in a Gokarna temple"
  },
  "gokarna-kudle-beach": {
   "by": "Happyshopper",
@@ -636,11 +708,18 @@
   "page": "https://commons.wikimedia.org/wiki/File:Om_beach_gokarna_sun_bathing.JPG",
   "at": "centre"
  },
+ "gokarna-namaste-cafe": {
+  "by": "Alexey Komarov",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Om_Rock_Cafe.jpg",
+  "at": "centre"
+ },
  "gokarna-half-moon-beach": {
   "by": "Photos Worldwide",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "page": "https://commons.wikimedia.org/wiki/File:3-Halfmoon_beach_Gokarna_Karnatak_India.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:5-Halfmoon_beach_Gokarna_Karnatak_India.jpg",
   "at": "centre"
  },
  "gokarna-mirjan-fort": {
@@ -657,11 +736,54 @@
   "page": "https://commons.wikimedia.org/wiki/File:Complex_of_Virupaksha_Temple,_Hampi_(04).jpg",
   "at": "centre"
  },
+ "hampi-hemakuta-hill": {
+  "by": "Malay1987",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hemakuta_Hill,_Hampi,_Vijayanagara,_Karnataka,_India_(2017).jpg",
+  "at": "centre"
+ },
+ "hampi-vittala-temple": {
+  "by": "Ms Sarah Welch",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:15th-16th_century_Vitthala_temple_exterior_view,_Hampi_Hindu_monuments_Karnataka.jpg",
+  "at": "centre"
+ },
  "hampi-lotus-mahal": {
   "by": "iMahesh",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Flat_elevation_of_Lotus_Mahal,_Hampi_(Closeup).jpg",
+  "at": "centre"
+ },
+ "hampi-royal-enclosure": {
+  "by": "Ingo Mehling",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hampi_-_Royal_Centre_-_Watch_Tower_-_1.jpg",
+  "at": "centre"
+ },
+ "hampi-matanga-hill": {
+  "by": "Vyacheslav Argenberg",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hampi,_India,_Rocky_landscape_of_Hampi,_Granite_rocks_of_Matanga_Hill.jpg",
+  "at": "centre"
+ },
+ "hampi-bazaar-thali": {
+  "by": "Naveen P.G",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:A_beautiful_monument_at_Hampi.jpg",
+  "at": "centre",
+  "shows": "Ruins at Hampi"
+ },
+ "mysuru-palace": {
+  "by": "DifferentSimilarities",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Arch_entrance_of_Mysore_palace.jpg",
   "at": "centre"
  },
  "mysuru-zoo": {
@@ -677,6 +799,14 @@
   "licenceUrl": null,
   "page": "https://commons.wikimedia.org/wiki/File:Chamundeshwari_Temple_Mysore.jpg",
   "at": "centre"
+ },
+ "mysuru-chamundi-lookout": {
+  "by": "Hkmswamy",
+  "licence": "Public domain",
+  "licenceUrl": null,
+  "page": "https://commons.wikimedia.org/wiki/File:Chamundi_Hills.jpg",
+  "at": "centre",
+  "shows": "Chamundi Hill from the road"
  },
  "mysuru-jaganmohan-palace": {
   "by": "hristopher J. Fynn",
@@ -704,6 +834,22 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg",
+  "at": "centre",
+  "shows": "Masala dosa"
+ },
+ "kochi-park-jetty-ferry": {
+  "by": "Liji Jinaraj",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ernakulam_Boat_Jetty.jpg",
+  "at": "centre",
+  "shows": "Ernakulam boat jetty"
+ },
+ "kochi-chinese-fishing-nets": {
+  "by": "Ezhuttukari",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cheena_Vala_Uyarthiyathu.jpg",
   "at": "centre"
  },
  "kochi-st-francis-church": {
@@ -727,18 +873,35 @@
   "page": "https://commons.wikimedia.org/wiki/File:Jewish_synagouge_kochi_india.jpg",
   "at": "centre"
  },
+ "kochi-spice-market": {
+  "by": "Tarunsamanta",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jew_Town_Street,_Mattancherry_02.jpg",
+  "at": "centre",
+  "shows": "A street in Mattancherry"
+ },
  "kochi-kayees-biriyani": {
   "by": "Mahi Tatavarty",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%22Hyderabadi_Dum_Biryani%22.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Biryani"
  },
  "kochi-kathakali-centre": {
   "by": "Bhoomi at Malayalam Wikipedia",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kathakali_-Play_with_Kaurava.jpg",
+  "at": "centre",
+  "shows": "Kathakali"
+ },
+ "munnar-tea-museum": {
+  "by": "Jean-Pierre Dalbéra from Paris, France",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Le_mus%C3%A9e_du_th%C3%A9_(Munnar,_Inde)_(13694719014).jpg",
   "at": "centre"
  },
  "munnar-eravikulam-park": {
@@ -755,19 +918,43 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mattupetty_Dam.jpg",
   "at": "centre"
  },
+ "munnar-echo-point": {
+  "by": "Ruben Joseph",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Echo_Point_Munnar-Kerala.jpg",
+  "at": "centre"
+ },
+ "munnar-top-station": {
+  "by": "Bimal K C from Cochin, India",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Munnar_Top_station.jpg",
+  "at": "centre"
+ },
+ "munnar-floriculture-centre": {
+  "by": "Shemimp",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Another_Flower_From_Munnar.JPG",
+  "at": "centre",
+  "shows": "Flowers in Munnar"
+ },
  "munnar-thirumeni-cultural-centre": {
   "by": "The pixelwriter2309",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kalari_Pattu.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Kalaripayattu"
  },
  "munnar-saravana-bhavan": {
   "by": "Augustus Binu / facebook",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Sadhya_DSW.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "A Kerala meal"
  },
  "varkala-papanasam-beach": {
   "by": "Kondephy",
@@ -797,11 +984,33 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kappil.jpg",
   "at": "centre"
  },
+ "varkala-kappil-lagoon": {
+  "by": "Vipin.bl",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kappil_lake_boat_race_(15-Feb-2009).jpg",
+  "at": "centre"
+ },
  "varkala-anchuthengu-fort": {
   "by": "Prasanthvembayam",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Anchutheng_fort.jpg",
+  "at": "centre"
+ },
+ "varkala-north-cliff-seafood": {
+  "by": "Shishirdasika",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Beach_of_Varkala.jpg",
+  "at": "centre",
+  "shows": "Varkala cliff"
+ },
+ "kanyakumari-bhagavathi-temple": {
+  "by": "Suresh Babunair",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mondaikkadu_temple._tamil_nadu_-_panoramio.jpg",
   "at": "centre"
  },
  "kanyakumari-vivekananda-rock": {
@@ -818,6 +1027,21 @@
   "page": "https://commons.wikimedia.org/wiki/File:Thiruvalluvar_Statue_at_Kanyakumari_02.jpg",
   "at": "top"
  },
+ "kanyakumari-gandhi-mandapam": {
+  "by": "Infocaster at English Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "page": "https://commons.wikimedia.org/wiki/File:Gandhi_Mandapam,_Kanyakumari,_at_Night.JPG",
+  "at": "centre"
+ },
+ "kanyakumari-government-museum": {
+  "by": "yamarhythm",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cape_Comorin_-_panoramio.jpg",
+  "at": "centre",
+  "shows": "Kanyakumari town"
+ },
  "kanyakumari-vattakottai-fort": {
   "by": "Infocaster at English Wikipedia",
   "licence": "CC BY-SA 3.0",
@@ -832,11 +1056,26 @@
   "page": "https://commons.wikimedia.org/wiki/File:Our_Lady_of_Ransom_Church.jpg",
   "at": "centre"
  },
+ "kanyakumari-thali-triveni-sangam": {
+  "by": "bob walker",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chutney%27s_Deluxe_Thali.jpg",
+  "at": "centre",
+  "shows": "A thali"
+ },
  "madurai-meenakshi-temple": {
   "by": "எஸ்ஸார்",
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg",
+  "at": "centre"
+ },
+ "madurai-thirumalai-nayakkar-mahal": {
+  "by": "Vanilabalaji",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_the_Palace.JPG",
   "at": "centre"
  },
  "madurai-gandhi-memorial-museum": {
@@ -866,6 +1105,14 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Vandiyur_Mariamman_Temple_34.jpg",
   "at": "centre"
+ },
+ "madurai-modern-restaurant-thali": {
+  "by": "Thamizhpparithi Maari",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%22Idly%22.jpg",
+  "at": "centre",
+  "shows": "Idli and chutney"
  },
  "hyderabad-charminar": {
   "by": "DidierTais",
@@ -921,7 +1168,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Subhan_osmania_biscuits.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Osmania biscuits"
  },
  "puri-jagannath-temple": {
   "by": "Prachites",
@@ -944,6 +1192,13 @@
   "page": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg",
   "at": "centre"
  },
+ "puri-netaji-museum": {
+  "by": "Subhashish Panigrahi",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Netaji_Birth_Place_Museum,_Cuttack,_Odisha,_India.jpg",
+  "at": "centre"
+ },
  "puri-beach": {
   "by": "Sambit 1982",
   "licence": "CC BY-SA 4.0",
@@ -951,12 +1206,21 @@
   "page": "https://commons.wikimedia.org/wiki/File:Puri_Sea_Beach_viewed_from_the_light_house.jpg",
   "at": "centre"
  },
+ "puri-beach-market": {
+  "by": "Braja Sorensen",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fishing_Boats,_Early_Morning,_Puri_Beach,_Orissa.jpg",
+  "at": "centre",
+  "shows": "Boats on Puri beach"
+ },
  "puri-chhena-poda-swargadwar": {
   "by": "Subhahish Panigahi",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chenapoda.jpg",
-  "at": "centre"
+  "at": "centre",
+  "shows": "Chhena poda"
  },
  "kolkata-victoria-memorial": {
   "by": "Subhrajyoti07",
@@ -994,11 +1258,12 @@
   "at": "centre"
  },
  "kolkata-park-street-christmas-lights": {
-  "by": "Addie293",
+  "by": "Anushtup",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Parkstreet.png",
-  "at": "centre"
+  "page": "https://commons.wikimedia.org/wiki/File:KCF_2016_05.jpg",
+  "at": "centre",
+  "shows": "Kolkata Christmas Festival, 2016"
  },
  "kolkata-flurys-park-street": {
   "by": "Pechristener",
@@ -1015,10 +1280,10 @@
   "at": "centre"
  },
  "darjeeling-batasia-loop": {
-  "by": "Shuvankar Sarkar",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Batasia_Loop_War_Memorial_with_Kanchanjunga.jpg",
+  "by": "Ankur P from Pune, India",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Batasia_Loop_from_Top_(Darjeeling)_(27507067447).jpg",
   "at": "centre"
  },
  "darjeeling-ghum-monastery": {
@@ -1042,11 +1307,25 @@
   "page": "https://commons.wikimedia.org/wiki/File:Happy_Valley_Tea_Estate,_Darjeeling.jpg",
   "at": "centre"
  },
+ "darjeeling-japanese-peace-pagoda": {
+  "by": "RJ Rituraj",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Budha_temple_in_darjaleeng.JPG",
+  "at": "centre"
+ },
  "darjeeling-observatory-hill": {
   "by": "Matt Stabile",
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Temple,_Observatory_Hill,_Darjeeling.jpg",
+  "at": "centre"
+ },
+ "darjeeling-glenarys-bakery": {
+  "by": "shankar s. from Dubai, united arab emirates",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Glenary%27s_Darjeeling_(7168487905).jpg",
   "at": "centre"
  },
  "shillong-umiam-lake": {
@@ -1056,11 +1335,25 @@
   "page": "https://commons.wikimedia.org/wiki/File:Umiam_Lake_-_by_Vikramjit_Kakati.png",
   "at": "centre"
  },
+ "shillong-don-bosco-museum": {
+  "by": "Chinnu24",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Don_Bosco_Centre_for_Indigenous_Culture.jpg",
+  "at": "centre"
+ },
  "shillong-wards-lake": {
   "by": "ANKAN",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Ward%27s_Lake,_Shillong.jpg",
+  "at": "centre"
+ },
+ "shillong-cathedral-mary-help": {
+  "by": "Vijayakumarblathur",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cathedral_Of_Mary_Help_of_christians,Shillong.jpg",
   "at": "centre"
  },
  "shillong-elephant-falls": {
@@ -1069,5 +1362,28 @@
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Elephant_Falls_Meghalaya.jpg",
   "at": "centre"
+ },
+ "shillong-lady-hydari-park": {
+  "by": "ANKAN",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lady_Hydari_Park.jpg",
+  "at": "centre"
+ },
+ "shillong-police-bazaar": {
+  "by": "Narayanrai011",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:City_Shillong.jpg",
+  "at": "centre",
+  "shows": "Shillong at dusk"
+ },
+ "shillong-trattoria-khasi-food": {
+  "by": "Real Sovan",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jadoh_(Meghalaya.JPG",
+  "at": "centre",
+  "shows": "Jadoh, Khasi red rice"
  }
 }
