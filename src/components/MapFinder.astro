@@ -1,0 +1,17 @@
+---
+import Finder from '../planner/Finder.svelte';
+interface Props {
+  title?: string;
+}
+const { title = 'Where the trains go' } = Astro.props;
+---
+
+<section class="find">
+  <h2>{title}</h2>
+  <Finder client:load />
+</section>
+
+<style>
+  .find { padding: clamp(2rem, 6vw, 4rem) clamp(0.6rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5rem); background: linear-gradient(var(--wall) 0 calc(100% - 9rem), var(--dado) 0); }
+  h2 { max-width: var(--wide); margin: 0 auto 1.2rem; }
+</style>

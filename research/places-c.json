@@ -1,0 +1,986 @@
+[
+  {
+    "id": "gokarna",
+    "name": "Gokarna",
+    "hindi": "गोकर्ण",
+    "local": "ಗೋಕರ್ಣ",
+    "localLang": "kn",
+    "state": "Karnataka",
+    "lat": 14.55,
+    "lon": 74.3167,
+    "elevationM": 22,
+    "rail": {
+      "station": "Gokarna Road",
+      "code": "GOK",
+      "lat": 14.5839,
+      "lon": 74.3677,
+      "roadKm": 0
+    },
+    "onward": {
+      "mode": "auto",
+      "to": "Gokarna town",
+      "km": 8,
+      "minutes": 20,
+      "cost": 120,
+      "note": "Rickshaws wait outside the station; the highway bus stop is 900 m along Railway Station Road.",
+      "source": "https://en.wikivoyage.org/wiki/Gokarna",
+      "quote": "Connections to Gokarna town (8 km away) are available by ... a rickshaw will be ₹120-200"
+    },
+    "air": {
+      "airport": "Dabolim Airport",
+      "code": "GOI",
+      "roadKm": 140
+    },
+    "season": {
+      "best": "November to February",
+      "lateDecember": "Peak dry beach season with huts and cafes open along Kudle and Om beaches.",
+      "source": "https://en.wikivoyage.org/wiki/Gokarna"
+    },
+    "costs": {
+      "room": {
+        "saver": 500,
+        "comfort": 1350,
+        "treat": 2900
+      },
+      "food": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "local": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "source": "https://en.wikivoyage.org/wiki/Gokarna",
+      "quote": "Little Paradise Inn: Shared bath ₹500; Hotel Shivaprasad: ₹1350 for a double bed room with attached bath and air-conditioner; Gokarna International Beach Resort: Non air-con ₹2900"
+    },
+    "stops": [
+      {
+        "id": "gokarna-mahabaleshwar-temple",
+        "name": "Mahabaleshwar Temple",
+        "kind": "sight",
+        "lat": 14.5433,
+        "lon": 74.3164,
+        "cost": 0,
+        "minutes": 45,
+        "time": "morning",
+        "closed": null,
+        "note": "4th-century Dravidian Shiva temple housing the sacred Atma Linga near the beach.",
+        "source": "https://en.wikipedia.org/wiki/Mahabaleshwar_Temple,_Gokarna",
+        "quote": null
+      },
+      {
+        "id": "gokarna-maha-ganapati-temple",
+        "name": "Maha Ganapati Temple",
+        "kind": "sight",
+        "lat": 14.5436,
+        "lon": 74.3168,
+        "cost": 0,
+        "minutes": 30,
+        "time": "morning",
+        "closed": null,
+        "note": "Pilgrims visit this Ganesha shrine just metres from Mahabaleshwar Temple first.",
+        "source": "https://en.wikivoyage.org/wiki/Gokarna",
+        "quote": null
+      },
+      {
+        "id": "gokarna-kudle-beach",
+        "name": "Kudle Beach",
+        "kind": "nature",
+        "lat": 14.5284,
+        "lon": 74.3156,
+        "cost": 0,
+        "minutes": 90,
+        "time": "afternoon",
+        "closed": null,
+        "note": "20-minute walk south from Gokarna Main Beach over a hilltop path past Rama temple.",
+        "source": "https://en.wikivoyage.org/wiki/Gokarna",
+        "quote": null
+      },
+      {
+        "id": "gokarna-om-beach",
+        "name": "Om Beach",
+        "kind": "nature",
+        "lat": 14.5193,
+        "lon": 74.3226,
+        "cost": 0,
+        "minutes": 90,
+        "time": "evening",
+        "closed": null,
+        "note": "Shaped like the Om symbol, reachable by road from town or a 20-minute walk from Kudle.",
+        "source": "https://en.wikivoyage.org/wiki/Gokarna",
+        "quote": null
+      },
+      {
+        "id": "gokarna-namaste-cafe",
+        "name": "Namaste Cafe",
+        "kind": "food",
+        "lat": 14.5196,
+        "lon": 74.3185,
+        "cost": null,
+        "minutes": 60,
+        "time": "evening",
+        "closed": null,
+        "note": "Beachfront spot on Om Beach serving Prawn Masala and King Fish Sizzler.",
+        "source": "https://en.wikivoyage.org/wiki/Gokarna",
+        "quote": null
+      },
+      {
+        "id": "gokarna-half-moon-beach",
+        "name": "Half-moon Beach",
+        "kind": "nature",
+        "lat": 14.518,
+        "lon": 74.3311,
+        "cost": 0,
+        "minutes": 60,
+        "time": "morning",
+        "closed": null,
+        "note": "20-minute cliffside walk south from Om Beach or a ₹100 shared boat ride.",
+        "source": "https://en.wikivoyage.org/wiki/Gokarna",
+        "quote": null
+      },
+      {
+        "id": "gokarna-mirjan-fort",
+        "name": "Mirjan Fort",
+        "kind": "sight",
+        "lat": 14.4888,
+        "lon": 74.4175,
+        "cost": 0,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": null,
+        "note": "16th-century laterite stone fort built by Queen Chennabhairadevi near Kumta.",
+        "source": "https://en.wikipedia.org/wiki/Mirjan_Fort",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": "hampi",
+    "name": "Hampi",
+    "hindi": "हम्पी",
+    "local": "ಹಂಪೆ",
+    "localLang": "kn",
+    "state": "Karnataka",
+    "lat": 15.3344,
+    "lon": 76.4622,
+    "elevationM": 471,
+    "rail": {
+      "station": "Hosapete Junction",
+      "code": "HPT",
+      "lat": 15.2865,
+      "lon": 76.3867,
+      "roadKm": 13
+    },
+    "onward": {
+      "mode": "bus",
+      "to": "Hampi bus stand",
+      "km": 13,
+      "minutes": 30,
+      "cost": 17,
+      "note": "Local buses run every 15 to 20 minutes from Hospet bus terminal to Hampi.",
+      "source": "https://en.wikivoyage.org/wiki/Hampi",
+      "quote": "From Hospet you can go to Hampi on a local bus for ₹17 (April 2023)... There are buses every 15-20 minutes from Hospet (new terminal) to Hampi."
+    },
+    "air": {
+      "airport": "Jindal Vijaynagar Airport",
+      "code": "VDY",
+      "roadKm": 35
+    },
+    "season": {
+      "best": "October to February",
+      "lateDecember": "Cool dry weather for walking the ruins; Hampi Utsav cultural events run in winter.",
+      "source": "https://karnatakatourism.org/tour-item/hampi/"
+    },
+    "costs": {
+      "room": {
+        "saver": 400,
+        "comfort": 3379,
+        "treat": 5589
+      },
+      "food": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "local": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "source": "https://kstdc.co/hotels/hotel-mayura-bhuvaneshwari-hampi/",
+      "quote": "Dormitory of 10 Beds Weekday Rs.400 (per bed)/-; A/C Deluxe Double Weekday Rs.3379/-; Presedential Suite Weekday Rs.5589/-"
+    },
+    "stops": [
+      {
+        "id": "hampi-virupaksha-temple",
+        "name": "Virupaksha Temple",
+        "kind": "sight",
+        "lat": 15.335,
+        "lon": 76.4601,
+        "cost": 0,
+        "minutes": 60,
+        "time": "morning",
+        "closed": null,
+        "note": "Active 7th-century Shiva temple at Hampi Bazaar; leave shoes at the entrance gate.",
+        "source": "https://en.wikivoyage.org/wiki/Hampi",
+        "quote": null
+      },
+      {
+        "id": "hampi-hemakuta-hill",
+        "name": "Hemakuta Hill Temples",
+        "kind": "sight",
+        "lat": 15.3325,
+        "lon": 76.4596,
+        "cost": 0,
+        "minutes": 45,
+        "time": "early",
+        "closed": null,
+        "note": "Stone shrines along a granite ridge above Virupaksha Temple, popular at sunrise.",
+        "source": "https://en.wikivoyage.org/wiki/Hampi",
+        "quote": null
+      },
+      {
+        "id": "hampi-vittala-temple",
+        "name": "Vijaya Vittala Temple",
+        "kind": "sight",
+        "lat": 15.3422,
+        "lon": 76.4753,
+        "cost": 40,
+        "minutes": 90,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Home to the Stone Chariot and musical pillars; ticket also covers Lotus Mahal.",
+        "source": "https://hampitourism.co.in/vijaya-vittala-temple-hampi",
+        "quote": "Entry to Sri Vijaya Vittala Temple is ₹40 per person for the citizens of India"
+      },
+      {
+        "id": "hampi-lotus-mahal",
+        "name": "Lotus Mahal",
+        "kind": "sight",
+        "lat": 15.3205,
+        "lon": 76.471,
+        "cost": 40,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Two-storey Indo-Islamic pavilion inside the Zenana Enclosure beside Elephant Stables.",
+        "source": "https://hampitourism.co.in/vijaya-vittala-temple-hampi",
+        "quote": "Entry to Sri Vijaya Vittala Temple is ₹40 per person for the citizens of India"
+      },
+      {
+        "id": "hampi-royal-enclosure",
+        "name": "Royal Enclosure",
+        "kind": "sight",
+        "lat": 15.3156,
+        "lon": 76.4699,
+        "cost": 0,
+        "minutes": 60,
+        "time": "morning",
+        "closed": null,
+        "note": "Ruined Vijayanagara palace grounds with Mahanavami Dibba, stepwell and Queen's Bath.",
+        "source": "https://en.wikivoyage.org/wiki/Hampi",
+        "quote": null
+      },
+      {
+        "id": "hampi-matanga-hill",
+        "name": "Matanga Hill",
+        "kind": "nature",
+        "lat": 15.3316,
+        "lon": 76.4678,
+        "cost": 0,
+        "minutes": 60,
+        "time": "evening",
+        "closed": null,
+        "note": "Highest boulder viewpoint in central Hampi for sunset over the ruins and river.",
+        "source": "https://en.wikivoyage.org/wiki/Hampi",
+        "quote": null
+      },
+      {
+        "id": "hampi-bazaar-thali",
+        "name": "Hampi Bazaar Eateries",
+        "kind": "food",
+        "lat": 15.335,
+        "lon": 76.4615,
+        "cost": null,
+        "minutes": 45,
+        "time": "midday",
+        "closed": null,
+        "note": "Small family kitchens in Hampi Bazaar serve South Indian thalis and North Indian meals.",
+        "source": "https://en.wikivoyage.org/wiki/Hampi",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": "mysuru",
+    "name": "Mysuru",
+    "hindi": "मैसूर",
+    "local": "ಮೈಸೂರು",
+    "localLang": "kn",
+    "state": "Karnataka",
+    "lat": 12.3086,
+    "lon": 76.6531,
+    "elevationM": 760,
+    "rail": {
+      "station": "Mysuru Junction",
+      "code": "MYS",
+      "lat": 12.3189,
+      "lon": 76.646,
+      "roadKm": 0
+    },
+    "onward": {
+      "mode": "auto",
+      "to": "City Bus Stand",
+      "km": 2,
+      "minutes": 10,
+      "cost": 25,
+      "note": "Auto-rickshaws wait outside Mysuru Junction; the City Bus Stand is 2 km away.",
+      "source": "https://en.wikivoyage.org/wiki/Mysore",
+      "quote": "City buses originate from the City Bus Stand, 2 km from the Railway Station. ... The price is ₹11 per km, with a minimum fare of ₹25."
+    },
+    "air": {
+      "airport": "Mysore Airport",
+      "code": "MYQ",
+      "roadKm": 10
+    },
+    "season": {
+      "best": "November to February",
+      "lateDecember": "Cool dry winter weather with average highs around 28 C.",
+      "source": "https://en.wikivoyage.org/wiki/Mysore"
+    },
+    "costs": {
+      "room": {
+        "saver": 1329,
+        "comfort": 2469,
+        "treat": 3039
+      },
+      "food": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "local": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "source": "https://kstdc.co/hotels/hotel-mayura-hoysala-mysuru/",
+      "quote": "Non AC Double Weekday Rs.1329/-; Deluxe Double Room (10) Weekday Rs.2469/-; Heritage Suite Rooms Weekday Rs.3039/-"
+    },
+    "stops": [
+      {
+        "id": "mysuru-palace",
+        "name": "Mysore Palace",
+        "kind": "sight",
+        "lat": 12.3039,
+        "lon": 76.6544,
+        "cost": 100,
+        "minutes": 90,
+        "time": "morning",
+        "closed": null,
+        "note": "Royal residence with carved rosewood doors; evening illumination runs 19:40 to 19:45.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": "₹100 for both Indian and foreign adults"
+      },
+      {
+        "id": "mysuru-zoo",
+        "name": "Mysore Zoo",
+        "kind": "nature",
+        "lat": 12.3011,
+        "lon": 76.6679,
+        "cost": 40,
+        "minutes": 120,
+        "time": "morning",
+        "closed": "Tuesday",
+        "note": "1892 zoological garden near Karanji Lake; closed Tuesdays.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": "Wed-Mon 8AM-5:30PM ... ₹40 for adults"
+      },
+      {
+        "id": "mysuru-chamundeshwari-temple",
+        "name": "Chamundeshwari Temple",
+        "kind": "sight",
+        "lat": 12.2725,
+        "lon": 76.6707,
+        "cost": 0,
+        "minutes": 60,
+        "time": "morning",
+        "closed": null,
+        "note": "Hilltop shrine atop Chamundi Hill overlooking Mysuru, reached by road or stone steps.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": null
+      },
+      {
+        "id": "mysuru-chamundi-lookout",
+        "name": "Chamundi Hill Lookout View Point",
+        "kind": "nature",
+        "lat": 12.2816,
+        "lon": 76.6786,
+        "cost": 0,
+        "minutes": 30,
+        "time": "evening",
+        "closed": null,
+        "note": "Roadside viewpoint on Chamundi Hill looking out over Mysuru Palace and the city.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": null
+      },
+      {
+        "id": "mysuru-jaganmohan-palace",
+        "name": "Jaganmohan Palace Art Gallery",
+        "kind": "culture",
+        "lat": 12.3068,
+        "lon": 76.6499,
+        "cost": null,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": null,
+        "note": "1861 royal palace housing Ravi Varma paintings opposite the City Bus Stand.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": null
+      },
+      {
+        "id": "mysuru-brindavan-gardens",
+        "name": "Brindavan Gardens",
+        "kind": "nature",
+        "lat": 12.4242,
+        "lon": 76.573,
+        "cost": null,
+        "minutes": 90,
+        "time": "evening",
+        "closed": null,
+        "note": "Terraced gardens below Krishnarajasagara Dam with evening musical fountain shows.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": null
+      },
+      {
+        "id": "mysuru-karanji-lake",
+        "name": "Karanji Lake",
+        "kind": "nature",
+        "lat": 12.3031,
+        "lon": 76.6734,
+        "cost": null,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": "Tuesday",
+        "note": "Lakeside nature park and walk-through aviary next to Mysore Zoo.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": null
+      },
+      {
+        "id": "mysuru-gayathri-tiffin-room",
+        "name": "Gayathri Tiffin Room",
+        "kind": "food",
+        "lat": 12.2883,
+        "lon": 76.6495,
+        "cost": null,
+        "minutes": 45,
+        "time": "morning",
+        "closed": null,
+        "note": "Serves crisp Mysore Masala Dosa and idli sambar in Chamundipuram.",
+        "source": "https://en.wikivoyage.org/wiki/Mysore",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": "kochi",
+    "name": "Kochi",
+    "hindi": "कोच्चि",
+    "local": "കൊച്ചി",
+    "localLang": "ml",
+    "state": "Kerala",
+    "lat": 9.9312,
+    "lon": 76.2673,
+    "elevationM": 26,
+    "rail": {
+      "station": "Ernakulam Junction",
+      "code": "ERS",
+      "lat": 9.9689,
+      "lon": 76.2916,
+      "roadKm": 0
+    },
+    "onward": {
+      "mode": "bus",
+      "to": "Fort Kochi bus stand",
+      "km": 12,
+      "minutes": 45,
+      "cost": null,
+      "note": "Private blue line buses and KSRTC Thiru-Kochi buses run from Ernakulam to Fort Kochi.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi",
+      "quote": "The minimum fare for all city buses is ₹8"
+    },
+    "air": {
+      "airport": "Cochin International Airport",
+      "code": "COK",
+      "roadKm": 29
+    },
+    "season": {
+      "best": "December to February",
+      "lateDecember": "Warm and dry with highs near 33 C. The Cochin Carnival runs Dec 20 to Jan 2 in Fort Kochi.",
+      "source": "https://en.wikivoyage.org/wiki/Kochi"
+    },
+    "costs": {
+      "room": {
+        "saver": 750,
+        "comfort": null,
+        "treat": 3000
+      },
+      "food": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "local": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "source": "https://en.wikivoyage.org/wiki/Kochi",
+      "quote": "This guide uses the following price ranges for a standard double room: Budget Under ₹750 Mid-range ₹750–3,000 Splurge Over ₹3,000"
+    },
+    "stops": [
+      {
+        "id": "kochi-park-jetty-ferry",
+        "name": "Ernakulam to Fort Kochi Ferry",
+        "kind": "activity",
+        "lat": 9.9726,
+        "lon": 76.2784,
+        "cost": 6,
+        "minutes": 30,
+        "time": "morning",
+        "closed": null,
+        "note": "Public KSINC ferry from Park Jetty in Ernakulam across the harbour to Fort Kochi.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi",
+        "quote": "Kochi has an excellent system of cheap (₹6 from Park Jetty in Ernakulam to Fort Kochi) inter-island ferries."
+      },
+      {
+        "id": "kochi-chinese-fishing-nets",
+        "name": "Chinese Fishing Nets",
+        "kind": "sight",
+        "lat": 9.9684,
+        "lon": 76.2422,
+        "cost": 0,
+        "minutes": 45,
+        "time": "evening",
+        "closed": null,
+        "note": "Cantilevered teak and bamboo fishing nets along Fort Kochi Beach, best seen at sunset.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+        "quote": null
+      },
+      {
+        "id": "kochi-st-francis-church",
+        "name": "St. Francis Church",
+        "kind": "sight",
+        "lat": 9.965,
+        "lon": 76.243,
+        "cost": 0,
+        "minutes": 30,
+        "time": "morning",
+        "closed": null,
+        "note": "1503 church in Fort Kochi where Vasco da Gama was originally buried.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+        "quote": null
+      },
+      {
+        "id": "kochi-mattancherry-palace",
+        "name": "Mattancherry Palace",
+        "kind": "sight",
+        "lat": 9.9583,
+        "lon": 76.2594,
+        "cost": null,
+        "minutes": 60,
+        "time": "morning",
+        "closed": "Friday",
+        "note": "16th-century Dutch Palace in Mattancherry with Ramayana murals.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+        "quote": null
+      },
+      {
+        "id": "kochi-paradesi-synagogue",
+        "name": "Paradesi Synagogue",
+        "kind": "sight",
+        "lat": 9.9572,
+        "lon": 76.2594,
+        "cost": null,
+        "minutes": 45,
+        "time": "afternoon",
+        "closed": "Saturday",
+        "note": "1568 synagogue in Jew Town, Mattancherry; closed on Saturdays and Jewish holidays.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+        "quote": null
+      },
+      {
+        "id": "kochi-spice-market",
+        "name": "Mattancherry Old Spice Market",
+        "kind": "market",
+        "lat": 9.9563,
+        "lon": 76.2605,
+        "cost": 0,
+        "minutes": 45,
+        "time": "afternoon",
+        "closed": "Sunday",
+        "note": "Historic wholesale spice warehouses along Jew Town Road smelling of pepper and ginger.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+        "quote": null
+      },
+      {
+        "id": "kochi-kayees-biriyani",
+        "name": "Kayees Rahamatulla Cafe",
+        "kind": "food",
+        "lat": 9.9627,
+        "lon": 76.2547,
+        "cost": null,
+        "minutes": 45,
+        "time": "midday",
+        "closed": null,
+        "note": "Long-running Mattancherry eatery known for Kochi-style mutton and fish biriyani.",
+        "source": "https://en.wikivoyage.org/wiki/Kochi/Old_Kochi",
+        "quote": null
+      },
+      {
+        "id": "kochi-kathakali-centre",
+        "name": "Kerala Kathakali Centre",
+        "kind": "culture",
+        "lat": 9.964,
+        "lon": 76.2429,
+        "cost": 600,
+        "minutes": 90,
+        "time": "evening",
+        "closed": null,
+        "note": "Evening Kathakali makeup demo at 5 PM followed by the main performance 6 to 7 PM.",
+        "source": "https://www.keralakathakali.com/book-online",
+        "quote": "Main Act at 6-7pm ... 600 INR"
+      }
+    ]
+  },
+  {
+    "id": "munnar",
+    "name": "Munnar",
+    "hindi": "मुन्नार",
+    "local": "മൂന്നാർ",
+    "localLang": "ml",
+    "state": "Kerala",
+    "lat": 10.0892,
+    "lon": 77.0597,
+    "elevationM": 1532,
+    "rail": {
+      "station": "Aluva",
+      "code": "AWY",
+      "lat": 10.108,
+      "lon": 76.356,
+      "roadKm": 110
+    },
+    "onward": {
+      "mode": "bus",
+      "to": "Munnar bus stand",
+      "km": 110,
+      "minutes": 240,
+      "cost": 160,
+      "note": "KSRTC buses climb from Aluva bus stand to Munnar Main Bazaar in about 4 hours.",
+      "source": "https://en.wikivoyage.org/wiki/Munnar",
+      "quote": "From Aluva ... About 4 hr uphill to Munnar ... Ticket price for a government-operated KSRTC (Kerala) bus is around ₹160 as of February 2026."
+    },
+    "air": {
+      "airport": "Cochin International Airport",
+      "code": "COK",
+      "roadKm": 125
+    },
+    "season": {
+      "best": "October to March",
+      "lateDecember": "Cool hill weather with afternoon highs 22 to 26 C and cold nights near 12 to 16 C.",
+      "source": "https://en.wikivoyage.org/wiki/Munnar"
+    },
+    "costs": {
+      "room": {
+        "saver": 700,
+        "comfort": 1800,
+        "treat": 2500
+      },
+      "food": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "local": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "source": "https://en.wikivoyage.org/wiki/Munnar",
+      "quote": "Room with 2 beds ₹700-1000; Double honeymoon cottage around ₹1,800; Whispering Meadows: Around ₹2,500"
+    },
+    "stops": [
+      {
+        "id": "munnar-tea-museum",
+        "name": "KDHP Tea Museum",
+        "kind": "culture",
+        "lat": 10.0955,
+        "lon": 77.0507,
+        "cost": 125,
+        "minutes": 60,
+        "time": "morning",
+        "closed": "Monday",
+        "note": "Covers tea processing history with a 30-minute film and factory tour; closed Mondays.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": "Tue-Sun 09:00-17:00 ... ₹125 adults"
+      },
+      {
+        "id": "munnar-eravikulam-park",
+        "name": "Eravikulam National Park",
+        "kind": "nature",
+        "lat": 10.1982,
+        "lon": 77.0088,
+        "cost": null,
+        "minutes": 150,
+        "time": "morning",
+        "closed": null,
+        "note": "Highland park at Rajamalai known for Nilgiri Tahr sightings.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": null
+      },
+      {
+        "id": "munnar-mattupetty-dam",
+        "name": "Mattupetty Dam",
+        "kind": "nature",
+        "lat": 10.1044,
+        "lon": 77.1236,
+        "cost": 0,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Reservoir 10 km east of Munnar surrounded by tea estates, with optional boating.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": null
+      },
+      {
+        "id": "munnar-echo-point",
+        "name": "Munnar Echo Point",
+        "kind": "nature",
+        "lat": 10.1205,
+        "lon": 77.1516,
+        "cost": 0,
+        "minutes": 30,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Lakeside viewpoint 15 km from Munnar on the road toward Top Station.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": null
+      },
+      {
+        "id": "munnar-top-station",
+        "name": "Top Station",
+        "kind": "nature",
+        "lat": 10.1229,
+        "lon": 77.245,
+        "cost": 0,
+        "minutes": 60,
+        "time": "early",
+        "closed": null,
+        "note": "High ridge 37 km from Munnar on the Kerala and Tamil Nadu border.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": null
+      },
+      {
+        "id": "munnar-floriculture-centre",
+        "name": "Floriculture Centre",
+        "kind": "nature",
+        "lat": 10.0857,
+        "lon": 77.076,
+        "cost": 50,
+        "minutes": 45,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Garden run by Kerala Forest Development Corporation with flowers and herbal plants.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": "₹50 adults"
+      },
+      {
+        "id": "munnar-thirumeni-cultural-centre",
+        "name": "Thirumeni Cultural Centre",
+        "kind": "culture",
+        "lat": 10.0881,
+        "lon": 77.0616,
+        "cost": 300,
+        "minutes": 60,
+        "time": "evening",
+        "closed": null,
+        "note": "Evening Kathakali and Kalarippayattu shows on Temple Road near EastEnd Hotel.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": "~₹300 per performance"
+      },
+      {
+        "id": "munnar-saravana-bhavan",
+        "name": "Saravana Bhavan Munnar",
+        "kind": "food",
+        "lat": 10.0862,
+        "lon": 77.061,
+        "cost": null,
+        "minutes": 45,
+        "time": "midday",
+        "closed": null,
+        "note": "Central Munnar restaurant serving South Indian meals and idiyappam on a banana leaf.",
+        "source": "https://en.wikivoyage.org/wiki/Munnar",
+        "quote": null
+      }
+    ]
+  },
+  {
+    "id": "varkala",
+    "name": "Varkala",
+    "hindi": "वर्कला",
+    "local": "വർക്കല",
+    "localLang": "ml",
+    "state": "Kerala",
+    "lat": 8.7433,
+    "lon": 76.6968,
+    "elevationM": 58,
+    "rail": {
+      "station": "Varkala Sivagiri",
+      "code": "VAK",
+      "lat": 8.741,
+      "lon": 76.723,
+      "roadKm": 0
+    },
+    "onward": {
+      "mode": "auto",
+      "to": "Papanasam Beach",
+      "km": 5,
+      "minutes": 15,
+      "cost": 40,
+      "note": "Autorickshaws wait outside Varkala Sivagiri station for the 5 km ride to Papanasam Beach.",
+      "source": "https://en.wikivoyage.org/wiki/Varkala",
+      "quote": "Papanasam Beach is around 5 km from Varkala Railway Station ₹40/₹50 by Auto Rickshaw)."
+    },
+    "air": {
+      "airport": "Trivandrum International Airport",
+      "code": "TRV",
+      "roadKm": 50
+    },
+    "season": {
+      "best": "December to March",
+      "lateDecember": "Peak dry beach season; Sivagiri Pilgrimage runs December 30 to January 1.",
+      "source": "https://en.wikivoyage.org/wiki/Varkala"
+    },
+    "costs": {
+      "room": {
+        "saver": 500,
+        "comfort": 1500,
+        "treat": 5000
+      },
+      "food": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "local": {
+        "saver": null,
+        "comfort": null,
+        "treat": null
+      },
+      "source": "https://en.wikivoyage.org/wiki/Varkala",
+      "quote": "Aleema Beach Resort: ₹500 - 1000; Clafouti Heritage Beach Resort: Rates from ₹1500 to ₹2500; The Gateway Hotel: ₹5000-8000"
+    },
+    "stops": [
+      {
+        "id": "varkala-papanasam-beach",
+        "name": "Papanasam Beach",
+        "kind": "nature",
+        "lat": 8.73,
+        "lon": 76.71,
+        "cost": 0,
+        "minutes": 90,
+        "time": "evening",
+        "closed": null,
+        "note": "Main sandy beach below the red laterite cliffs, known for sunset walks.",
+        "source": "https://en.wikipedia.org/wiki/Varkala_Beach",
+        "quote": null
+      },
+      {
+        "id": "varkala-janardanaswamy-temple",
+        "name": "Janardanaswamy Temple",
+        "kind": "sight",
+        "lat": 8.7319,
+        "lon": 76.71,
+        "cost": 0,
+        "minutes": 45,
+        "time": "morning",
+        "closed": null,
+        "note": "Hilltop Vishnu temple near Papanasam Beach; non-Hindus may view the outer courtyard.",
+        "source": "https://en.wikivoyage.org/wiki/Varkala",
+        "quote": null
+      },
+      {
+        "id": "varkala-sivagiri-mutt",
+        "name": "Sivagiri Mutt",
+        "kind": "sight",
+        "lat": 8.739,
+        "lon": 76.732,
+        "cost": 0,
+        "minutes": 60,
+        "time": "morning",
+        "closed": null,
+        "note": "Headquarters founded by Sree Narayana Guru; hosts the Sivagiri Pilgrimage Dec 30 to Jan 1.",
+        "source": "https://en.wikivoyage.org/wiki/Varkala",
+        "quote": null
+      },
+      {
+        "id": "varkala-edava-beach",
+        "name": "Edava Beach",
+        "kind": "nature",
+        "lat": 8.7671,
+        "lon": 76.6901,
+        "cost": 0,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Quiet coastal stretch north of Varkala Cliff between the sea and backwaters.",
+        "source": "https://en.wikivoyage.org/wiki/Varkala",
+        "quote": null
+      },
+      {
+        "id": "varkala-kappil-lagoon",
+        "name": "Kappil Beach and Lagoon",
+        "kind": "nature",
+        "lat": 8.7809,
+        "lon": 76.6774,
+        "cost": 0,
+        "minutes": 60,
+        "time": "afternoon",
+        "closed": null,
+        "note": "Estuary 6 km north of North Cliff where a narrow road divides the sea and lagoon.",
+        "source": "https://en.wikivoyage.org/wiki/Varkala",
+        "quote": null
+      },
+      {
+        "id": "varkala-anchuthengu-fort",
+        "name": "Anchuthengu Fort",
+        "kind": "sight",
+        "lat": 8.6628,
+        "lon": 76.7644,
+        "cost": 0,
+        "minutes": 45,
+        "time": "morning",
+        "closed": null,
+        "note": "17th-century coastal fort south of Varkala near the fishing village of Anjengo.",
+        "source": "https://en.wikipedia.org/wiki/Anchuthengu_Fort",
+        "quote": null
+      },
+      {
+        "id": "varkala-north-cliff-seafood",
+        "name": "Varkala North Cliff Seafood Shacks",
+        "kind": "food",
+        "lat": 8.7439,
+        "lon": 76.698,
+        "cost": null,
+        "minutes": 60,
+        "time": "evening",
+        "closed": null,
+        "note": "Cliff-top eateries on North Cliff grilling fresh catch fish and tandoori seafood at sunset.",
+        "source": "https://en.wikivoyage.org/wiki/Varkala",
+        "quote": null
+      }
+    ]
+  }
+]

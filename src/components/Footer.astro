@@ -1,0 +1,15 @@
+---
+interface Props {
+  line?: string;
+}
+const { line = 'Prices are estimates, not bookings. Check the fare before you pay.' } = Astro.props;
+---
+
+<footer>
+  <p>{line}</p>
+  <p>India outline: DataMeet, following the Survey of India. Lettering: Yatra One and Anek.</p>
+</footer>
+
+<style>
+  footer { background: var(--dado); color: #fff; border-top: 6px solid var(--ink); padding: 2rem var(--gutter) 2.5rem; display: grid; gap: 0.4rem; }
+</style>

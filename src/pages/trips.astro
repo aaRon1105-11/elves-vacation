@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import Departures from '../planner/Departures.svelte';
+---
+
+<Base title="Ready-made trips | Elves' Vacation" description="Trips across India with the days filled in and the cost worked out. Open one and change it.">
+  <PageTop title="Ready-made trips" text="The days are filled in and the cost is worked out for your group. Open one, then change anything you like." />
+  <section class="wrap"><Departures client:load /></section>
+</Base>
+
+<style>
+  .wrap { max-width: var(--wide); margin-inline: auto; padding: 0 clamp(0.8rem, 4vw, 2rem) 5rem; }
+</style>

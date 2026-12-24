@@ -1,0 +1,71 @@
+---
+import t from '../../research/transport.json';
+import rates from '../data/rates.json';
+import { places } from '../lib/data';
+
+const rs = (n: number | null) => (n === null ? '' : `₹${n.toLocaleString('en-IN')}`);
+const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const title = (s: string) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase());
+const flight = t.flights[t.flights.length - 1];
+const stops = places.flatMap((p) => p.stops);
+const unknown = stops.filter((s) => s.cost === null).length;
+---
+
+<div class="prose">
+  <section>
+    <h2>Trains</h2>
+    <p>We looked up the full fare of {t.trains.length} real trains and drew a line through them for each class. Your fare is read off that line by distance, so it will be close, not exact. Superfast and dynamic fares can be higher.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Train fares">
+      <table>
+        <thead><tr><th>Train</th><th>km</th><th>Sleeper</th><th>Third AC</th><th>Second AC</th></tr></thead>
+        <tbody>{t.trains.map((r) => (
+          <tr><td><a href={r.source} rel="noopener">{title(r.train)}</a><small>{r.from} to {r.to}</small></td><td>{r.km.toLocaleString('en-IN')}</td><td>{rs(r.sleeper)}</td><td>{rs(r.ac3)}</td><td>{rs(r.ac2)}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+    <p>Times use an average of 55 km an hour. Check the real train on <a href="https://www.irctc.co.in/nget/train-search" rel="noopener">IRCTC</a> before you book.</p>
+  </section>
+
+  <section>
+    <h2>Flights</h2>
+    <p>{rs(rates.flightPerKm)} for each km, one way. That is what IndiGo earned per passenger per km from {flight.quarter}, in its <a href={flight.source} rel="noopener">results</a>. Fares near holidays are often much higher.</p>
+  </section>
+
+  <section>
+    <h2>Buses, cabs and autos</h2>
+    <p>Long bus rides cost {rs(rates.busPerKm)} a km for an ordinary bus and {rs(rates.acBusPerKm)} for an AC one. Cabs cost {rs(rates.cabPerKm)} a km. A city bus ride is {rs(rates.cityBus)}. An auto is {rs(rates.auto.minimum)} for the first {rates.auto.includesKm} km, then {rs(rates.auto.perKm)} a km, the average of these cities.</p>
+    <ul class="plain">
+      {t.auto.map((a) => <li><b>{a.city}</b> auto: {rs(a.minimumFare)} for {a.minimumKm} km, then {rs(a.perKm)} a km <a href={a.source} rel="noopener">{host(a.source)}</a></li>)}
+      {t.bus.map((b) => <li><b>{b.operator}</b> {b.service.toLowerCase()}: {rs(b.perKm)} a km <a href={b.source} rel="noopener">{host(b.source)}</a></li>)}
+      {t.cab.map((c) => <li><b>{c.operator}</b>: {rs(c.perKm)} a km <a href={c.source} rel="noopener">{host(c.source)}</a></li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Rooms and food</h2>
+    <p>Where a place has its own price, we use it. Where we found none, we use the average of the places that have one, and the plan says so next to the number.</p>
+    <ul class="plain two">
+      {places.map((p) => <li><b>{p.name}</b> {p.costs.room.comfort || p.costs.room.saver ? <a href={p.costs.source} rel="noopener">{host(p.costs.source)}</a> : 'uses the average'}</li>)}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sights</h2>
+    <p>Entry fees are for one Indian adult. We could not confirm a price for {unknown} of our {stops.length} stops. Those say so, stay out of the total, and you can type the price yourself.</p>
+  </section>
+</div>
+
+<style>
+  .prose { max-width: var(--wide); margin-inline: auto; padding: 0 clamp(0.8rem, 4vw, 2rem) 5rem; display: grid; gap: 3rem; }
+  section { display: grid; gap: 0.9rem; }
+  h2 { font-size: 2rem; }
+  .scroll { overflow-x: auto; background: #fff; border-radius: 6px; max-width: 52rem; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 0.5rem 0.9rem; text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  tbody tr { border-top: 1px solid #dbe3df; }
+  thead { background: var(--board); color: #111; }
+  small { display: block; font-size: 0.85rem; }
+  .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .two { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+</style>

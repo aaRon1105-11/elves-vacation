@@ -1,0 +1,32 @@
+---
+interface Props {
+  overScene?: boolean;
+}
+const { overScene = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const links = [
+  { href: '/plan', label: 'Plan' },
+  { href: '/trips', label: 'Trips' },
+  { href: '/costs', label: 'Prices' },
+];
+---
+
+<header class:list={['site', { over: overScene }]}>
+  <a class="name" href="/">Elves' Vacation</a>
+  <nav aria-label="Site">
+    {links.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
+  </nav>
+</header>
+
+<style>
+  .site { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.6rem var(--gutter); }
+  .site.over { position: absolute; inset: 0 0 auto; z-index: 20; }
+  .name { font: 400 1.6rem/1.2 var(--display); text-decoration: none; padding: 0.4rem 0; }
+  nav { display: flex; gap: 1.4rem; }
+  nav a { text-decoration: none; font-weight: 600; padding: 0.65rem 0; }
+  nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+  @media (max-width: 640px) {
+    .name { font-size: 1.35rem; }
+    nav { gap: 1rem; font-size: 0.95rem; }
+  }
+</style>

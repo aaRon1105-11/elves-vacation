@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+shots/
+logs/
+mockup/
+assets-raw/
+research/*-pages/
+research/fetch-prices.mjs
+research/stay-food.json
+research/PLACES-BRIEF.md

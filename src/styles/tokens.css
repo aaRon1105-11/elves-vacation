@@ -1,0 +1,50 @@
+/* Every colour, font and size used on the site. Change them here. */
+:root {
+  /* Printing inks */
+  --ink: #16204a;
+  --board: #ffc40c;
+  --red: #d8321f;
+  --marigold: #f28c0f;
+  --pink: #e2557a;
+  --teal: #1d8f8a;
+  --leaf: #12805c;
+  --leaf-deep: #0b4f45;
+
+  /* The train */
+  --coach: #1f56a5;
+  --coach-deep: #173f7c;
+  --band: #9ccbe6;
+  --steel: #aebcc6;
+
+  /* Station walls, painted in two tones */
+  --wall: #dfeee6;
+  --wall-deep: #c4dfd2;
+  --dado: #1d6f66;
+  --paper: #ffffff;
+
+  /* Platform display */
+  --led: #ffb21a;
+  --led-back: #0f0b05;
+
+  /* Signal lamps */
+  --go: #0b9a55;
+  --caution: #ffb000;
+  --stop: #d8321f;
+
+  /* Type */
+  --display: 'Yatra One', 'Nirmala UI', system-ui, sans-serif;
+  --text: 'Anek Latin Variable', 'Anek Devanagari Variable', 'Anek Malayalam Variable', 'Anek Kannada Variable',
+    'Anek Tamil Variable', 'Anek Telugu Variable', 'Anek Bangla Variable', 'Anek Gurmukhi Variable',
+    'Anek Gujarati Variable', 'Anek Odia Variable', 'Nirmala UI', system-ui, sans-serif;
+  --size-small: 0.9375rem;
+  --size-body: 1.0625rem;
+  --size-lead: 1.25rem;
+  --size-h3: 1.5rem;
+  --size-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --size-h1: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+
+  /* Space */
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --measure: 38rem;
+  --wide: 76rem;
+}

@@ -1,0 +1,45 @@
+---
+import '@fontsource/yatra-one';
+import '@fontsource-variable/anek-latin';
+import '@fontsource-variable/anek-devanagari';
+import '@fontsource-variable/anek-malayalam';
+import '@fontsource-variable/anek-kannada';
+import '@fontsource-variable/anek-tamil';
+import '@fontsource-variable/anek-telugu';
+import '@fontsource-variable/anek-bangla';
+import '@fontsource-variable/anek-gurmukhi';
+import '@fontsource-variable/anek-gujarati';
+import '@fontsource-variable/anek-odia';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  overScene?: boolean;
+}
+const {
+  title = "Elves' Vacation",
+  description = 'Plan a trip across India by train, bus, auto and on foot, day by day, with the cost in rupees.',
+  overScene = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1f56a5" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header overScene={overScene} />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

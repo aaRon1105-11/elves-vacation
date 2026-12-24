@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+}
+const { title, text } = Astro.props;
+---
+
+<div class="top">
+  <h1>{title}</h1>
+  {text && <p>{text}</p>}
+</div>
+
+<style>
+  .top { max-width: var(--wide); margin-inline: auto; padding: 1.5rem clamp(0.8rem, 4vw, 2rem) 2rem; display: grid; gap: 0.9rem; }
+  h1 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem); }
+  p { font-size: var(--size-lead); }
+</style>
