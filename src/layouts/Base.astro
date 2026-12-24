@@ -14,6 +14,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { to } from '../lib/link';
 
 interface Props {
   title?: string;
@@ -34,7 +35,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1f56a5" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>

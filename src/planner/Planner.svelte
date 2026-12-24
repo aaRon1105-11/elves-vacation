@@ -8,6 +8,7 @@
   import IndiaMap, { type Dot } from './IndiaMap.svelte';
   import Ticket from './Ticket.svelte';
   import { known } from '../lib/data';
+  import { to } from '../lib/link';
   import { estimate, node, rupees, signal } from '../lib/estimate';
   import { notices } from '../lib/notices';
   import { decodeTrip, encodeTrip, removeTrip, savedTrips, saveTrip } from '../lib/share';
@@ -89,7 +90,7 @@
   }
   async function share() {
     if (!trip) return;
-    const url = `${location.origin}/plan#trip=${await encodeTrip($state.snapshot(trip))}`;
+    const url = `${location.origin}${to('/plan')}#trip=${await encodeTrip($state.snapshot(trip))}`;
     try {
       if (navigator.share && matchMedia('(pointer: coarse)').matches) await navigator.share({ title: trip.name, url });
       else { await navigator.clipboard.writeText(url); message = 'Link copied. Anyone who opens it gets their own copy of this plan.'; }
@@ -107,7 +108,7 @@
       <div class="acts">
         <button type="button" class="plate" onclick={share}>Share</button>
         <button type="button" class="plate quiet" onclick={() => print()}>Print ticket</button>
-        <a class="plate quiet" href="/plan#all">All trips</a>
+        <a class="plate quiet" href={to('/plan#all')}>All trips</a>
       </div>
     </div>
     <Coaches {trip} {est} {day} {light} onday={(i) => (day = i)} ondropstop={drop} onadd={addDay} />
@@ -135,7 +136,7 @@
       <section class="saved">
         <h2>Your trips on this device</h2>
         <ul>{#each saved as t (t.id)}
-          <li><a href="/plan#my={t.id}">{t.name}</a><span>{showDate(dateOf(t, 0))}, {t.days.length} days, {rupees(estimate(t, known).total)}</span><button type="button" aria-label="Delete {t.name}" onclick={() => forget(t.id)}>Delete</button></li>
+          <li><a href={to(`/plan#my=${t.id}`)}>{t.name}</a><span>{showDate(dateOf(t, 0))}, {t.days.length} days, {rupees(estimate(t, known).total)}</span><button type="button" aria-label="Delete {t.name}" onclick={() => forget(t.id)}>Delete</button></li>
         {/each}</ul>
       </section>
     {/if}

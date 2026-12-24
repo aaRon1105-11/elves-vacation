@@ -1,18 +1,19 @@
 ---
+import { to } from '../lib/link';
 interface Props {
   overScene?: boolean;
 }
 const { overScene = false } = Astro.props;
-const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const here = Astro.url.pathname.replace(/\/$/, '');
 const links = [
-  { href: '/plan', label: 'Plan' },
-  { href: '/trips', label: 'Trips' },
-  { href: '/costs', label: 'Prices' },
+  { href: to('/plan'), label: 'Plan' },
+  { href: to('/trips'), label: 'Trips' },
+  { href: to('/costs'), label: 'Prices' },
 ];
 ---
 
 <header class:list={['site', { over: overScene }]}>
-  <a class="name" href="/">Elves' Vacation</a>
+  <a class="name" href={to('/')}>Elves' Vacation</a>
   <nav aria-label="Site">
     {links.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
   </nav>

@@ -1,5 +1,6 @@
 // Small helpers for showing numbers, and the basics a traveller fills in once.
 import { known } from './data';
+import { to } from './link';
 import type { Wish } from './trip';
 import type { Hop, Style, Travel } from './types';
 
@@ -42,7 +43,7 @@ export function keepBasics(b: Basics) {
   } catch { /* private window: nothing to keep */ }
   dispatchEvent(new Event('elves:basics'));
 }
-export const wishLink = (w: Wish) => `/plan#new=${encodeURIComponent(JSON.stringify(w))}`;
+export const wishLink = (w: Wish) => to(`/plan#new=${encodeURIComponent(JSON.stringify(w))}`);
 export function readWish(text: string): Wish | null {
   try {
     const w = JSON.parse(decodeURIComponent(text)) as Wish;

@@ -1,5 +1,6 @@
 <!-- The expense estimate: a railway signal for the budget, and each line with how we got it. -->
 <script lang="ts">
+  import { to } from '../lib/link';
   import Signal from '../art/Signal.svelte';
   import { rupees, type Estimate } from '../lib/estimate';
   import { isoToday, STYLES, TRAVELS } from '../lib/show';
@@ -31,7 +32,7 @@
       </details></li>
     {/each}
   </ul>
-  <p class="src"><a href="/costs">Where these prices come from</a></p>
+  <p class="src"><a href={to('/costs')}>Where these prices come from</a></p>
 
   <details class="change">
     <summary>Change dates, people or budget</summary>
