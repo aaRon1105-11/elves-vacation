@@ -90,6 +90,20 @@ for (const [name, opts] of [['phone', PHONE], ['computer', DESK]]) {
     ok('print shows only the ticket', await p.evaluate(() => getComputedStyle(document.querySelector('.ticket')).display === 'block' && getComputedStyle(document.querySelector('.planner')).display === 'none'));
     await p.emulateMedia({ media: 'screen' });
   }
+  // Each travel button on a computer goes to that ride.
+  if (name === 'computer') for (const page of ['/', '/real']) {
+    await p.goto(base + page, { waitUntil: 'networkidle' });
+    await p.evaluate(() => scrollTo({ top: document.querySelector('.journey').getBoundingClientRect().top + scrollY + 40, behavior: 'instant' }));
+    await still(p);
+    const wrong = [];
+    for (const leg of ['bus', 'auto', 'boat', 'walk', 'train']) {
+      await p.click(`[data-leg=${leg}]`);
+      await still(p, 3200);
+      const now = await p.evaluate(() => document.querySelector('[data-leg][aria-current]')?.dataset.leg);
+      if (now !== leg) wrong.push(`${leg} shows ${now}`);
+    }
+    ok(`computer ${page}: every travel button shows its ride`, !wrong.length, wrong.join(', '));
+  }
   // Train or plane on the home page changes the fares below.
   await p.goto(`${base}/`, { waitUntil: 'networkidle' });
   await still(p, 1200);

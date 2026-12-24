@@ -11,6 +11,7 @@ const CUTS = {
   bus: { box: [3, 131, 1528, 792], width: 1200, wheels: [[362, 798, 101], [1296, 798, 101]] },
   auto: { box: [7, 5, 1524, 1017], width: 860, wheels: [[195, 909, 110], [1385, 914, 112]] },
   'boat-no-oar': { from: 'boat-open', box: [6, 208, 1525, 663], width: 1100, wheels: [] },
+  'boat-hands': { box: [6, 208, 1525, 663], width: 1100, wheels: [] },
   oar: { box: [234, 26, 256, 2128], width: 90, wheels: [] },
   'walk-a': { box: [7, 55, 1522, 924], width: 1000, wheels: [] },
   'walk-pass': { box: [65, 49, 1391, 933], width: 914, wheels: [] },

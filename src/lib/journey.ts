@@ -112,6 +112,7 @@ export function startJourney(root: HTMLElement) {
     });
     stage.style.setProperty('--near', String(phone.matches ? clamp(1.25 - p * 3.4, 0, 1) : 0));
     stage.style.setProperty('--row', (Math.sin(road / 40) * 14).toFixed(1));
+    stage.style.setProperty('--dip', Math.cos(road / 40).toFixed(2));
     if (fly) {
       clouds.forEach((el) => put(el, (Number(el.dataset.cloud) - p) * STEP * 1.5, 200));
       if (plane) plane.style.transform = `translate3d(0, ${(Math.sin(road / 90) * 14 * unit).toFixed(1)}px, 0) rotate(${(Math.sin(road / 130) * -2.5).toFixed(2)}deg)`;

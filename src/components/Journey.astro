@@ -22,7 +22,7 @@ const halts = [
 const legs = [
   { id: 'train', label: 'Train', to: 1 },
   { id: 'bus', label: 'Bus', to: 3 },
-  { id: 'auto', label: 'Auto', to: 4.35 },
+  { id: 'auto', label: 'Auto', to: 4.45 },
   { id: 'boat', label: 'Boat', to: 5 },
   { id: 'walk', label: 'Walk', to: 6 },
 ];
@@ -69,7 +69,7 @@ const legs = [
   .pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
   .stage { --u: 1px; position: absolute; inset: 0; overflow: hidden; background: #ffdc74; }
   /* The middle of the picture sits to the right, clear of the station card. */
-  .world { position: absolute; inset: 0 0 0 24%; }
+  .world { position: absolute; inset: 0 0 48px 24%; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .stage.real { background: #d5e4f3; }
   .look { position: absolute; right: 12.5rem; bottom: 60px; display: grid; place-items: center; min-height: 50px; padding: 0 1rem; border-radius: 8px; background: var(--paper); font-weight: 700; text-decoration: none; }

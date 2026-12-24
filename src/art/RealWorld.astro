@@ -39,6 +39,7 @@ const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { 
 <div class="actor boat-actor" data-vehicle="boat">
   <img src={pic('boat-no-oar')} alt="" loading="lazy" />
   <img class="oar" src={pic('oar')} alt="" loading="lazy" />
+  <img class="hands" src={pic('boat-hands')} alt="" loading="lazy" />
 </div>
 <div class="actor walkers">
   <span class="dog"><img class="a" src={pic('dog')} alt="" /><img class="b" src={pic('dog-pass')} alt="" /></span>
@@ -70,8 +71,9 @@ const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { 
   .bus-actor { width: calc(640 * var(--u)); margin-left: calc(-320 * var(--u)); bottom: calc(18 * var(--u)); }
   .auto-actor { width: calc(440 * var(--u)); margin-left: calc(-220 * var(--u)); bottom: calc(18 * var(--u)); }
   .boat-actor { width: calc(720 * var(--u)); margin-left: calc(-360 * var(--u)); bottom: calc(22 * var(--u)); }
-  /* The oar turns where the rower holds it. */
-  .oar { position: absolute; left: 21.4%; top: 6%; width: 4.4%; transform-origin: 50% 25%; transform: rotate(calc(32deg + var(--row, 0) * 0.9deg)); }
+  /* The oar runs through both fists: it turns between them and slides along itself, so it never leaves his grip. */
+  .oar { position: absolute; left: 20.9%; top: 34%; width: 4.4%; transform-origin: 50% 21%; transform: rotate(calc(32deg + var(--row, 0) * 0.35deg)) translateY(calc(var(--dip, 0) * 3.6%)); }
+  .hands { position: absolute; inset: 0; }
   .walkers { display: flex; align-items: flex-end; gap: calc(16 * var(--u)); width: calc(640 * var(--u)); margin-left: calc(-330 * var(--u)); bottom: calc(20 * var(--u)); visibility: hidden; }
   .walkers span { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; }
   .dog { width: calc(130 * var(--u)); }
