@@ -65,10 +65,17 @@ const clouds = Array.from({ length: 16 }, (_, i) => ({ x: -0.5 + i * 0.44, y: [5
   .dog-walk { width: calc(84 * var(--u)); flex: none; }
   .plane-actor { width: calc(690 * var(--u)); margin-left: calc(-345 * var(--u)); bottom: calc(400 * var(--u)); }
   .near { position: absolute; left: 50%; bottom: 0; width: calc(220 * var(--u)); margin-left: calc(-110 * var(--u)); will-change: transform; }
+  .plane-actor { translate: calc(-1700 * var(--u)) 0; transition: translate 1.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .cloud { opacity: 0; transition: opacity 0.6s; }
+  /* By plane: everything on the ground waits, and the plane comes in. */
+  :global(.fly) .plane-actor { translate: 0 0; }
+  :global(.fly) .cloud { opacity: 1; }
+  :global(.fly) :is(.actor:not(.plane-actor), .near) { display: none; }
+  @media (prefers-reduced-motion: reduce) { .plane-actor { transition: none; } }
   .cloud { position: absolute; left: 50%; bottom: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); will-change: transform; }
 
   @media (max-width: 760px) {
-    .train { margin-left: calc(-1335 * var(--u)); }
+    .train { margin-left: calc(-1380 * var(--u)); }
     .plane-actor { bottom: calc(300 * var(--u)); }
     .cloud { bottom: calc((var(--y) - 130) * var(--u)); }
   }

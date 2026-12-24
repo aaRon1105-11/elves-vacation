@@ -1,5 +1,6 @@
 // The journey from the Himalaya to the last beach. One number, `p`, runs from 0 to 6, and everything is placed from it.
 // On a computer the page scroll sets it. On a phone it is set by swiping the strip at the top.
+import { keepBasics, savedBasics } from './show';
 import { makeSnow } from './snow';
 
 export type SceneName = 'himalaya' | 'plains' | 'station' | 'ghats' | 'town' | 'backwater' | 'beach';
@@ -44,6 +45,9 @@ export function startJourney(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('canvas')!;
   const [scenes, stops, vehicles, near] = [all('[data-scene]'), all('[data-stop]'), all('[data-vehicle]'), all('[data-near]')];
   const legs = all<HTMLButtonElement>('[data-leg]');
+  const ways = all<HTMLButtonElement>('[data-by]');
+  const clouds = all('[data-cloud]');
+  const plane = root.querySelector<HTMLElement>('[data-plane]');
   const [back, next] = [root.querySelector<HTMLButtonElement>('[data-back]')!, root.querySelector<HTMLButtonElement>('[data-next]')!];
   const now = root.querySelector<HTMLElement>('[data-now]')!;
   const names = stops.map((el) => el.dataset.stop!);
@@ -52,7 +56,7 @@ export function startJourney(root: HTMLElement) {
   const phone = matchMedia(PHONE);
   const snow = makeSnow(canvas);
   const last = SCENES.length - 1;
-  let p = -1, running = false, unit = 1, half = 720, at = -1, size = '';
+  let p = -1, running = false, unit = 1, half = 720, at = -1, size = '', fly = false;
 
   /** On a computer the Himalaya is the top of the page, so this part starts one scene later. */
   const first = () => (phone.matches ? 0 : 1);
@@ -62,7 +66,7 @@ export function startJourney(root: HTMLElement) {
     if (now === size) return false;
     size = now;
     unit = root.querySelector('.world')!.clientHeight / 900;
-    half = stage.clientWidth / 2 / unit;
+    half = (stage.clientWidth * (phone.matches ? 0.5 : 0.62)) / unit;
     stage.style.setProperty('--u', `${unit}px`);
     snow.measure();
     return true;
@@ -106,6 +110,11 @@ export function startJourney(root: HTMLElement) {
       el.style.setProperty('--roll', String(((clamp(p, LEGS[v][0], LEGS[v][1]) * STEP) / 20) * 57.3));
       el.classList.toggle('ridden', riding || (v === 'train' && p <= 2.04));
     });
+    stage.style.setProperty('--row', (Math.sin(road / 40) * 14).toFixed(1));
+    if (fly) {
+      clouds.forEach((el) => put(el, (Number(el.dataset.cloud) - p) * STEP * 1.5, 200));
+      if (plane) plane.style.transform = `translate3d(0, ${(Math.sin(road / 90) * 14 * unit).toFixed(1)}px, 0) rotate(${(Math.sin(road / 130) * -2.5).toFixed(2)}deg)`;
+    }
     walkers.style.visibility = mode === 'walk' && !(still.matches && p < last) ? 'visible' : 'hidden';
     walkers.style.setProperty('--swing', String(Math.sin(road / 15) * 24));
     walkers.style.setProperty('--hop', `${Math.abs(Math.sin(road / 15)) * -4 * unit}px`);
@@ -152,7 +161,23 @@ export function startJourney(root: HTMLElement) {
     else scrollTo({ top: root.getBoundingClientRect().top + scrollY + ((stop - 1) / (last - 1)) * (root.offsetHeight - innerHeight), behavior });
   }
 
-  legs.forEach((el) => el.addEventListener('click', () => go(Number(el.dataset.to))));
+  /** Train or plane. The choice is the traveller's own, so the fares below change with it. */
+  function travelBy(plane: boolean) {
+    fly = plane;
+    stage.classList.toggle('fly', fly);
+    ways.forEach((el) => el.setAttribute('aria-pressed', String((el.dataset.by === 'flight') === fly)));
+    if (p >= 0) draw();
+  }
+  const heard = () => travelBy(savedBasics().travel === 'flight');
+  ways.forEach((el) => el.addEventListener('click', () => {
+    const b = savedBasics(), flight = el.dataset.by === 'flight';
+    if (flight !== (b.travel === 'flight')) keepBasics({ ...b, travel: flight ? 'flight' : 'ac3' });
+    travelBy(flight);
+  }));
+  addEventListener('elves:basics', heard);
+  heard();
+
+  legs.forEach((el) => el.addEventListener('click', () => { if (fly) ways[0]?.click(); go(Number(el.dataset.to)); }));
   back.addEventListener('click', () => go(Math.max(0, at - 1)));
   next.addEventListener('click', () => go(Math.min(last, at + 1)));
   measure();
