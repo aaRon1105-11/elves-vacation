@@ -56,3 +56,9 @@ button { cursor: pointer; }
 
 /* One stroke of the oar, turning at the rower's hands. */
 .boat .oar { transform-origin: 420px 96px; transform: rotate(calc(var(--row, 0) * 1deg)); }
+
+/* A phone starts straight at the first station. The map waits on the planning page. */
+@media (max-width: 760px) {
+  #main:has(.journey) { display: flex; flex-direction: column; }
+  #main > :is(.hero, .find) { display: none; }
+}

@@ -20,11 +20,13 @@ interface Props {
   title?: string;
   description?: string;
   overScene?: boolean;
+  look?: 'drawn' | 'real';
 }
 const {
   title = "Elves' Vacation",
   description = 'Plan a trip across India by train, bus, auto and on foot, day by day, with the cost in rupees.',
   overScene = false,
+  look,
 } = Astro.props;
 ---
 
@@ -39,7 +41,7 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    <Header overScene={overScene} />
+    <Header overScene={overScene} look={look} />
     <main id="main"><slot /></main>
     <Footer />
   </body>

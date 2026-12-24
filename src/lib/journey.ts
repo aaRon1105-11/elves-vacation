@@ -110,6 +110,7 @@ export function startJourney(root: HTMLElement) {
       el.style.setProperty('--roll', String(((clamp(p, LEGS[v][0], LEGS[v][1]) * STEP) / 20) * 57.3));
       el.classList.toggle('ridden', riding || (v === 'train' && p <= 2.04));
     });
+    stage.style.setProperty('--near', String(phone.matches ? clamp(1.25 - p * 3.4, 0, 1) : 0));
     stage.style.setProperty('--row', (Math.sin(road / 40) * 14).toFixed(1));
     if (fly) {
       clouds.forEach((el) => put(el, (Number(el.dataset.cloud) - p) * STEP * 1.5, 200));

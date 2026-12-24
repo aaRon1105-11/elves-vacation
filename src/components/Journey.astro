@@ -1,8 +1,14 @@
 ---
 import DrawnWorld from '../art/DrawnWorld.astro';
+import RealWorld from '../art/RealWorld.astro';
+import { to } from '../lib/link';
 import Stop from '../planner/Stop.svelte';
 import { SCENES } from '../lib/journey';
 
+interface Props {
+  look?: 'drawn' | 'real';
+}
+const { look = 'drawn' } = Astro.props;
 // One halt for each scene, north to south. The first is where a phone starts; a computer has the big picture there.
 const halts = [
   { place: 'shimla', name: 'Shimla', line: 'The workshop is shut. The elves are off to see India, and the first train leaves from the snow.' },
@@ -24,8 +30,8 @@ const legs = [
 
 <section class="journey" aria-label="From the Himalaya to Kanyakumari" style={`--scenes: ${SCENES.length - 1}`}>
   <div class="pin">
-    <div class="stage">
-      <div class="world" aria-hidden="true"><DrawnWorld /></div>
+    <div class:list={['stage', look]}>
+      <div class="world" aria-hidden="true">{look === 'real' ? <RealWorld /> : <DrawnWorld />}</div>
       <canvas aria-hidden="true"></canvas>
       <div class="swipe" tabindex="-1">{halts.map(() => <i></i>)}</div>
       <div class="bar">
@@ -37,6 +43,7 @@ const legs = [
         <button type="button" data-by="train">Train</button>
         <button type="button" data-by="flight">Plane</button>
       </div>
+      <a class="look" href={to(look === 'real' ? '/' : '/real')}>{look === 'real' ? 'Drawn' : 'Realistic'}</a>
       <ol class="legs" aria-label="Ways the elves travel">
         {legs.map((l) => <li><button type="button" data-leg={l.id} data-to={l.to}>{l.label}</button></li>)}
       </ol>
@@ -64,6 +71,9 @@ const legs = [
   /* The middle of the picture sits to the right, clear of the station card. */
   .world { position: absolute; inset: 0 0 0 24%; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage.real { background: #d5e4f3; }
+  .look { position: absolute; right: 12.5rem; bottom: 60px; display: grid; place-items: center; min-height: 50px; padding: 0 1rem; border-radius: 8px; background: var(--paper); font-weight: 700; text-decoration: none; }
+  .look:hover { text-decoration: underline; }
   .by { position: absolute; right: 1rem; bottom: 60px; display: flex; background: var(--led-back); border-radius: 8px; padding: 3px; }
   .by button { min-height: 44px; min-width: 4.4rem; padding: 0 0.9rem; border: 0; border-radius: 6px; background: none; color: #c08a3a; font-weight: 700; }
   .by button[aria-pressed='true'] { background: var(--led); color: #111; }
@@ -84,15 +94,16 @@ const legs = [
     .journey, .pin { display: contents; }
     .stage { position: sticky; inset: 0 0 auto; order: -1; z-index: 10; flex: none; height: 41vh; height: 41svh; }
     .world { inset: 0 0 44px; }
-    .by { right: auto; left: 0.6rem; bottom: 52px; padding: 2px; }
+    .by { right: 0.3rem; bottom: 0; padding: 2px 0; }
+    .look { right: 0.6rem; bottom: 52px; min-height: 44px; padding: 0 0.8rem; font-size: 0.95rem; }
     .by button { min-height: 40px; min-width: 3.6rem; padding: 0 0.6rem; font-size: 0.95rem; }
     .swipe { display: flex; position: absolute; inset: 0; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x; }
     .swipe::-webkit-scrollbar { display: none; }
     .swipe i { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
     .legs { display: none; }
-    .bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; background: var(--led-back); color: var(--led); }
+    .bar { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; padding-right: 8.4rem; background: var(--led-back); color: var(--led); }
     .bar p { font-weight: 700; }
-    .bar button { display: grid; place-items: center; width: 56px; height: 44px; border: 0; background: none; color: inherit; }
+    .bar button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: inherit; }
     .bar button:disabled { opacity: 0.3; }
     .halts { display: contents; }
     .halt { display: none; position: static; width: auto; max-height: none; border-radius: 0; padding: 1.2rem 1rem 5.5rem; min-height: 59svh; align-content: start; background: var(--wall); }

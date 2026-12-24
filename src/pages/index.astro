@@ -5,16 +5,8 @@ import MapFinder from '../components/MapFinder.astro';
 import Journey from '../components/Journey.astro';
 ---
 
-<Base overScene={true}>
-  <Hero />
+<Base overScene={true} look="drawn">
+  <Hero look="drawn" />
   <MapFinder />
-  <Journey />
+  <Journey look="drawn" />
 </Base>
-
-<style is:global>
-  /* A phone starts straight at the first station. The map waits on the planning page. */
-  @media (max-width: 760px) {
-    #main:has(.journey) { display: flex; flex-direction: column; }
-    #main > :is(.hero, .find) { display: none; }
-  }
-</style>

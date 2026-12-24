@@ -2,8 +2,9 @@
 import { to } from '../lib/link';
 interface Props {
   overScene?: boolean;
+  look?: 'drawn' | 'real';
 }
-const { overScene = false } = Astro.props;
+const { overScene = false, look } = Astro.props;
 // On a phone the first two sit in the top bar and the other three in the bottom corner. All five open the planning page.
 const ways = [
   { href: to('/plan#cost'), label: 'By cost' },
@@ -16,13 +17,14 @@ const rest = [
 ];
 ---
 
-<header class:list={['site', { over: overScene }]}>
+<header class:list={['site', { over: overScene, photo: look === 'real' }]}>
   <a class="name" href={to('/')}>Elves' Vacation</a>
   <nav class="ways" aria-label="Start planning">
     {ways.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
   <nav class="rest" aria-label="Site">
     {rest.map((l) => <a href={l.href}>{l.label}</a>)}
+    {look && <a class="twin" href={to(look === 'real' ? '/' : '/real')}>{look === 'real' ? 'Drawn version' : 'Realistic version'}</a>}
   </nav>
 </header>
 
@@ -35,6 +37,11 @@ const rest = [
   .rest { display: flex; gap: 1.4rem; }
   .rest a { padding: 0.65rem 0; }
   .rest a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  @media (min-width: 761px) {
+    .photo .rest { gap: 0; padding: 0 0.4rem; background: var(--led-back); color: var(--led); border-radius: 8px; }
+    .photo .rest a { padding: 0.65rem 0.9rem; }
+    .photo .rest a:focus-visible { outline-color: var(--led); outline-offset: -5px; }
+  }
   @media (max-width: 760px) {
     .site { padding: 0.45rem 0.75rem; gap: 0 0.5rem; }
     .site.over { position: fixed; }
@@ -45,6 +52,7 @@ const rest = [
     .ways a:last-child { background: var(--red); }
     .rest { position: fixed; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 30; gap: 0; background: var(--led-back); color: var(--led); border-radius: 8px; box-shadow: 0 0 0 3px #2b3345; }
     .rest a { display: grid; place-items: center; min-width: 4rem; min-height: 46px; padding: 0 0.8rem; }
+    .rest .twin { display: none; }
     .rest a:focus-visible { outline-color: var(--led); outline-offset: -5px; }
   }
   @media print { .site { display: none; } }

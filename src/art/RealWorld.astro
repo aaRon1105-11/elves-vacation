@@ -1,0 +1,99 @@
+---
+// The photo-like version of the moving scene. DrawnWorld.astro is its drawn twin; journey.ts moves both.
+// The wheels and the oar are separate pictures laid over the vehicles, so they can turn.
+import notes from '../data/real.json';
+import { to } from '../lib/link';
+import { SCENES } from '../lib/journey';
+
+const pic = (name: string) => to(`/real/${name}.webp`);
+type Name = keyof typeof notes;
+const wheels = (name: Name) => notes[name].wheels as { x: number; y: number; d: number }[];
+/** How far each background is slid up, so the near rail stays at one height. */
+const LIFT: Record<string, number> = { himalaya: -2, plains: -10, station: -36, ghats: -36, town: -36, backwater: -36, beach: -36 };
+const clouds = Array.from({ length: 12 }, (_, i) => ({ x: -0.5 + i * 0.6, y: [600, 700, 520][i % 3], w: [420, 300, 520][i % 3] }));
+const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { name: 'coach-elves-2', wide: 846 }, { name: 'engine', wide: 718 }];
+---
+
+<div class="scene flip" data-scene="-1"><img src={pic('bg-himalaya')} alt="" style="--lift: -2" /></div>
+{SCENES.map((name, i) => <div class="scene" data-scene={i}><img src={pic(`bg-${name}`)} alt="" loading={i > 2 ? 'lazy' : 'eager'} style={`--lift: ${LIFT[name]}`} /></div>)}
+<div class="scene flip" data-scene="7"><img src={pic('bg-beach')} alt="" loading="lazy" style="--lift: -36" /></div>
+{clouds.map((c) => <div class="cloud" data-cloud={c.x} style={`--y: ${c.y}; --w: ${c.w}`}></div>)}
+
+<div class="actor train" data-vehicle="train">
+  {train.map(({ name, wide }) => (
+    <span class="part" style={`--wide: ${wide}; aspect-ratio: ${notes[name].ratio}`}>
+      <img src={pic(name)} alt="" />
+      {wheels(name).map((w) => <img class="wheel" src={pic('wheel-train')} alt="" style={`left: ${w.x}%; top: ${w.y}%; width: ${w.d}%`} />)}
+    </span>
+  ))}
+</div>
+<div class="actor bus-actor" data-vehicle="bus">
+  <img src={pic('bus')} alt="" />
+  {wheels('bus').map((w) => <img class="wheel" src={pic('wheel-bus')} alt="" style={`left: ${w.x}%; top: ${w.y}%; width: ${w.d}%`} />)}
+</div>
+<div class="actor auto-actor" data-vehicle="auto">
+  <img src={pic('auto')} alt="" loading="lazy" />
+  {wheels('auto').map((w) => <img class="wheel" src={pic('wheel-auto')} alt="" style={`left: ${w.x}%; top: ${w.y}%; width: ${w.d}%`} />)}
+</div>
+<div class="actor boat-actor" data-vehicle="boat">
+  <img src={pic('boat-no-oar')} alt="" loading="lazy" />
+  <img class="oar" src={pic('oar')} alt="" loading="lazy" />
+</div>
+<div class="actor walkers">
+  <span class="dog"><img class="a" src={pic('dog')} alt="" /><img class="b" src={pic('dog-pass')} alt="" /></span>
+  <span class="elves"><img class="a" src={pic('walk-a')} alt="" /><img class="b" src={pic('walk-pass')} alt="" /></span>
+</div>
+<div class="actor plane-actor" data-plane><img src={pic('plane-elves')} alt="" /></div>
+
+<div class="close" data-close>
+  <img class="by-train" src={pic('angle-train-full')} alt="" />
+  <span class="by-plane"><img src={pic('bg-himalaya')} alt="" /><img class="jet" src={pic('angle-plane-cut')} alt="" /></span>
+</div>
+
+<style>
+  img { display: block; width: 100%; height: auto; }
+  .scene { position: absolute; left: 50%; bottom: 0; width: calc(1404 * var(--u)); height: 100%; margin-left: calc(-702 * var(--u)); overflow: hidden; will-change: transform; mask-image: linear-gradient(90deg, transparent 8%, #000 17%); }
+  .scene img { position: absolute; left: 0; top: calc(var(--lift) * var(--u)); width: 100%; height: calc(936 * var(--u)); object-fit: cover; }
+  .scene.flip img { transform: scaleX(-1); }
+
+  .actor { position: absolute; left: 50%; will-change: transform; }
+  .actor[data-vehicle] { transition: opacity 0.35s; }
+  .actor[data-vehicle]:not(.ridden) { opacity: 0; }
+  .train { display: flex; align-items: flex-end; width: calc(2654 * var(--u)); margin-left: calc(-1500 * var(--u)); bottom: calc(66 * var(--u)); }
+  .part { position: relative; flex: none; width: calc(var(--wide) * var(--u)); margin-right: calc(-5 * var(--u)); }
+  .wheel { position: absolute; translate: -50% -50%; transform: rotate(calc(var(--roll, 0) * 0.55deg)); }
+  .bus-actor { width: calc(640 * var(--u)); margin-left: calc(-320 * var(--u)); bottom: calc(18 * var(--u)); }
+  .auto-actor { width: calc(440 * var(--u)); margin-left: calc(-220 * var(--u)); bottom: calc(18 * var(--u)); }
+  .boat-actor { width: calc(720 * var(--u)); margin-left: calc(-360 * var(--u)); bottom: calc(22 * var(--u)); }
+  /* The oar turns where the rower holds it. */
+  .oar { position: absolute; left: 21.4%; top: 6%; width: 4.4%; transform-origin: 50% 25%; transform: rotate(calc(32deg + var(--row, 0) * 0.9deg)); }
+  .walkers { display: flex; align-items: flex-end; gap: calc(16 * var(--u)); width: calc(640 * var(--u)); margin-left: calc(-330 * var(--u)); bottom: calc(20 * var(--u)); visibility: hidden; }
+  .walkers span { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; }
+  .dog { width: calc(130 * var(--u)); }
+  .elves { width: calc(500 * var(--u)); }
+  .walkers .b { width: 91.4%; }
+  .dog .b { width: 90.7%; }
+  .walkers[data-frame='a'] .b, .walkers[data-frame='b'] .a { display: none; }
+  .plane-actor { width: calc(900 * var(--u)); margin-left: calc(-450 * var(--u)); bottom: calc(420 * var(--u)); translate: calc(-2000 * var(--u)) 0; transition: translate 1.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .cloud { position: absolute; left: 50%; bottom: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--w) * 0.3 * var(--u)); opacity: 0; transition: opacity 0.6s; background: radial-gradient(closest-side at 32% 62%, #fff, transparent), radial-gradient(closest-side at 58% 45%, #fff, transparent), radial-gradient(closest-side at 76% 66%, #fff, transparent); filter: blur(calc(9 * var(--u))); }
+
+  /* At the first station the camera is close and at an angle, so the elves in the windows are large. */
+  .close { position: absolute; inset: 0; overflow: hidden; opacity: var(--near, 0); pointer-events: none; }
+  .close > * { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 18% 58%; scale: calc(1.02 + (1 - var(--near, 0)) * 0.3); }
+  .close .by-train { object-fit: cover; object-position: 82% 40%; }
+  .by-plane { display: none; }
+  .by-plane img:first-child { height: 100%; object-fit: cover; }
+  .jet { position: absolute; left: 50%; top: 50%; width: min(86%, calc(1150 * var(--u))); transform: translate(-50%, -46%) scaleX(-1); }
+
+  :global(.fly) .plane-actor { translate: 0 0; }
+  :global(.fly) .cloud { opacity: 0.9; }
+  :global(.fly) .actor:not(.plane-actor) { display: none; }
+  :global(.fly) .close .by-train { display: none; }
+  :global(.fly) .by-plane { display: block; }
+  @media (max-width: 760px) {
+    .train { margin-left: calc(-1510 * var(--u)); }
+    .plane-actor { bottom: calc(330 * var(--u)); }
+    .cloud { bottom: calc((var(--y) - 130) * var(--u)); }
+  }
+  @media (prefers-reduced-motion: reduce) { .plane-actor { transition: none; } }
+</style>
