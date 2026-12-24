@@ -11,13 +11,13 @@ interface Props {
 const { look = 'drawn' } = Astro.props;
 // One halt for each scene, north to south. The first is where a phone starts; a computer has the big picture there.
 const halts = [
-  { place: 'shimla', name: 'Shimla', line: 'The workshop is shut. The elves are off to see India, and the first train leaves from the snow.' },
-  { place: 'agra', name: 'Agra', line: 'Mustard fields, cold mornings, and the Taj before the fog lifts.' },
-  { place: 'mumbai', name: 'Mumbai', line: 'The train ends here. The city does not.' },
-  { place: 'goa', name: 'Goa', line: 'Down through the ghats. In December, paper stars hang outside the houses.' },
-  { place: 'mysuru', name: 'Mysuru', line: 'A walk through the market, then an auto to the palace.' },
-  { place: 'kochi', name: 'Kochi', line: 'The ferry costs less than the tea.' },
-  { place: 'kanyakumari', name: 'Kanyakumari', line: 'The land ends here. Sunrise and sunset, over the same sea.' },
+  { place: 'shimla', name: 'Shimla', line: 'The workshop is shut. The elves are off to see India, and the first train leaves from the snow.', see: ['shimla-the-ridge', 'shimla-mall-road', 'shimla-christ-church'] },
+  { place: 'agra', name: 'Agra', line: 'Mustard fields, cold mornings, and the Taj before the fog lifts.', see: ['agra-taj-mahal', 'agra-agra-fort', 'agra-itimad-ud-daulah'] },
+  { place: 'mumbai', name: 'Mumbai', line: 'The train ends here. The city does not.', see: ['mumbai-gateway-of-india', 'mumbai-haji-ali-dargah', 'mumbai-marine-drive'] },
+  { place: 'goa', name: 'Goa', line: 'Down through the ghats. In December, paper stars hang outside the houses.', see: ['goa-immaculate-conception', 'goa-fontainhas', 'goa-basilica-bom-jesus'] },
+  { place: 'mysuru', name: 'Mysuru', line: 'A walk through the market, then an auto to the palace.', see: ['mysuru-palace', 'mysuru-chamundeshwari-temple', 'mysuru-brindavan-gardens'] },
+  { place: 'kochi', name: 'Kochi', line: 'The ferry costs less than the tea.', see: ['kochi-chinese-fishing-nets', 'kochi-st-francis-church', 'kochi-kathakali-centre'] },
+  { place: 'kanyakumari', name: 'Kanyakumari', line: 'The land ends here. Sunrise and sunset, over the same sea.', see: ['kanyakumari-vivekananda-rock', 'kanyakumari-thiruvalluvar-statue', 'kanyakumari-gandhi-mandapam'] },
 ];
 const legs = [
   { id: 'train', label: 'Train', to: 1 },
@@ -51,7 +51,7 @@ const legs = [
     <div class="halts">
       {halts.map((h, i) => (
         <div class:list={['halt', { shown: i === 0 }]} data-stop={h.name}>
-          <Stop client:visible place={h.place} line={h.line} />
+          <Stop client:visible place={h.place} line={h.line} see={h.see} />
         </div>
       ))}
     </div>
@@ -79,7 +79,7 @@ const legs = [
   .by button[aria-pressed='true'] { background: var(--led); color: #111; }
   .by button:focus-visible { outline-color: var(--led); }
 
-  .halt { position: absolute; inset: clamp(1.2rem, 4svh, 2.5rem) auto auto var(--gutter); width: min(27rem, 45vw); max-height: calc(100svh - 5.5rem); overflow: auto; padding: 1.1rem; background: var(--paper); border-radius: 8px; display: grid; gap: 0.8rem; visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
+  .halt { position: absolute; inset: clamp(1.2rem, 4svh, 2.5rem) auto auto var(--gutter); width: min(28rem, 45vw); max-height: calc(100svh - clamp(1.2rem, 4svh, 2.5rem) - 56px); overflow: auto; padding: 1.1rem; background: var(--paper); border-radius: 8px; display: grid; gap: 0.8rem; visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
   .halt.shown:not(:empty) { visibility: visible; opacity: 1; }
   .halt > :global(astro-island) { display: grid; gap: 0.8rem; }
 

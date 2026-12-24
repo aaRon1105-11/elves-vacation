@@ -105,7 +105,7 @@
       <Ink d="M{s.x} 770 V{500 + (i % 3) * 26} H{s.x + s.w} V770Z" fill={i % 2 ? '#f7e6c8' : '#fff6e0'} />
       <Ink d="M{s.x - 16} {508 + (i % 3) * 26} L{s.x + 26} {444 + (i % 3) * 26} H{s.x + s.w - 26} L{s.x + s.w + 16} {508 + (i % 3) * 26}Z" fill="#c8502e" />
       <Ink d="M{s.x + 14} {566 + (i % 3) * 14} h{s.w - 28} v44 h{-(s.w - 28)}Z" fill={s.c} w={3} />
-      <text x={s.x + s.w / 2} y={598 + (i % 3) * 14} text-anchor="middle" class="sign" fill={s.s} textLength={Math.min(s.w - 60, s.sign.length * 17)}>{s.sign}</text>
+      <text x={s.x + s.w / 2} y={598 + (i % 3) * 14} text-anchor="middle" class="sign" fill={s.s}>{s.sign}</text>
       <Ink d="M{s.x + 24} 770 V{626 + (i % 3) * 14} H{s.x + s.w - 24} V770Z" fill="#8a6a4a" w={3} />
       <path d={Array.from({ length: 6 }, (_, k) => `M${s.x + 24} ${650 + k * 20} H${s.x + s.w - 24}`).join('')} class="ink" stroke-width="2" opacity=".5" />
     {/each}

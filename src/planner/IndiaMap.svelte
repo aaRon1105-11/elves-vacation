@@ -66,7 +66,9 @@
   .dot { position: absolute; width: 30px; height: 30px; margin: -15px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
   .dot i { display: grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--ink); font: 700 0.85rem/1 var(--text); color: #fff; }
   .dot span { position: absolute; left: 27px; top: 50%; translate: 0 -50%; font-weight: 650; font-size: 0.95rem; line-height: 1; white-space: nowrap; text-shadow: 0 0 3px #ffe395, 0 0 3px #ffe395, 0 0 5px #ffe395; pointer-events: none; }
+  .dot.chosen span { left: 32px; }
   .dot.left span { left: auto; right: 27px; text-shadow: 0 0 3px var(--wall), 0 0 5px var(--wall); }
+  .dot.left.chosen span { right: 32px; }
   .dot.above span { left: 50%; top: -3px; translate: -50% -50%; }
   .dot.go i { background: var(--go); }
   .dot.caution i { background: var(--caution); }
@@ -84,7 +86,9 @@
     .dot.chosen i { width: 22px; height: 22px; }
     .dot span { font-size: 0.85rem; left: 25px; }
     .dot.left span { right: 25px; }
-    .dot.left.swap span { left: 25px; right: auto; }
+    .dot.chosen span { left: 30px; }
+    .dot.left.chosen span { left: auto; right: 30px; }
+    .dot.left.swap span { left: 30px; right: auto; }
     .dot:not(.chosen, .faint, .lit, .named):not(:disabled) span { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {

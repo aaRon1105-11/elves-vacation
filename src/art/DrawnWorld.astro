@@ -12,13 +12,15 @@ import Dog from './Dog.svelte';
 import { SCENES } from '../lib/journey';
 import { ELF_NAMES } from './elves';
 
+/** The top of each sky, for when the ground drops away under the plane. */
+const SKY = { himalaya: '#f8bda4', plains: '#ffdc74', station: '#9ad8e0', ghats: '#cbead8', town: '#ffcb75', backwater: '#fb9b6a', beach: '#234f86' };
 const poles = Array.from({ length: 13 }, (_, i) => -0.3 + i * 0.2);
 const clouds = Array.from({ length: 16 }, (_, i) => ({ x: -0.5 + i * 0.44, y: [560, 690, 470, 620][i % 4], w: [250, 180, 300, 210][i % 4] }));
 ---
 
-<div class="scene flip" data-scene="-1"><Scene name="himalaya" /></div>
-{SCENES.map((name, i) => <div class="scene" data-scene={i}><Scene name={name} /></div>)}
-<div class="scene flip" data-scene="7"><Scene name="beach" /></div>
+<div class="scene flip" data-scene="-1" style={`background: ${SKY.himalaya}`}><Scene name="himalaya" /></div>
+{SCENES.map((name, i) => <div class="scene" data-scene={i} style={`background: ${SKY[name]}`}><Scene name={name} /></div>)}
+<div class="scene flip" data-scene="7" style={`background: ${SKY.beach}`}><Scene name="beach" /></div>
 {clouds.map((c) => (
   <div class="cloud" data-cloud={c.x} style={`--y: ${c.y}; --w: ${c.w}`}>
     <svg viewBox="0 0 260 90"><path d="M20 80 Q-4 76 8 56 Q18 38 44 44 Q54 12 96 18 Q124 -2 156 22 Q196 12 206 44 Q252 42 250 64 Q248 82 224 80Z" fill="#fff" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round" /></svg>
@@ -35,7 +37,7 @@ const clouds = Array.from({ length: 16 }, (_, i) => ({ x: -0.5 + i * 0.44, y: [5
   <Coach code="D1" place="KALKA" riders={[null, 'laddoo', 'jalebi', null, 'ilaichi', 'kishmish']} />
   <Engine />
 </div>
-<div class="actor bus-actor" data-vehicle="bus"><Bus to="बंदर" riders={['kishmish', 'ilaichi', null, 'jalebi', 'laddoo']} /></div>
+<div class="actor bus-actor" data-vehicle="bus"><Bus to="पणजी" riders={['kishmish', 'ilaichi', null, 'jalebi', 'laddoo']} /></div>
 <div class="actor auto-actor" data-vehicle="auto"><Auto riders={ELF_NAMES} /></div>
 <div class="actor boat-actor" data-vehicle="boat"><Boat riders={ELF_NAMES} /></div>
 <div class="actor walkers">
@@ -48,6 +50,7 @@ const clouds = Array.from({ length: 16 }, (_, i) => ({ x: -0.5 + i * 0.44, y: [5
   .scene { position: absolute; left: 50%; bottom: 0; width: calc(1350 * var(--u)); height: 100%; margin-left: calc(-675 * var(--u)); will-change: transform; mask-image: linear-gradient(90deg, transparent, #000 15%); }
   .scene > :global(svg) { width: 100%; height: 100%; }
   .scene.flip > :global(svg) { transform: scaleX(-1); }
+  .scene > :global(svg), .actor, .near { transition: translate 1.5s cubic-bezier(0.45, 0, 0.2, 1); }
 
   .actor { position: absolute; left: 50%; bottom: calc(70 * var(--u)); will-change: transform; }
   .actor > :global(svg) { width: 100%; height: auto; overflow: visible; }
@@ -63,20 +66,21 @@ const clouds = Array.from({ length: 16 }, (_, i) => ({ x: -0.5 + i * 0.44, y: [5
   .walkers > :global(.elf) { width: calc(94 * var(--u)); height: auto; flex: none; transform: translateY(var(--hop, 0)); }
   .walkers > :global(.elf:nth-of-type(even)) { transform: translateY(calc(var(--hop, 0px) * -0.4)); }
   .dog-walk { width: calc(84 * var(--u)); flex: none; }
-  .plane-actor { width: calc(690 * var(--u)); margin-left: calc(-345 * var(--u)); bottom: calc(400 * var(--u)); }
+  .plane-actor { width: calc(690 * var(--u)); margin-left: calc(-345 * var(--u)); bottom: calc(480 * var(--u)); }
   .near { position: absolute; left: 50%; bottom: 0; width: calc(220 * var(--u)); margin-left: calc(-110 * var(--u)); will-change: transform; }
   .plane-actor { translate: calc(-1700 * var(--u)) 0; transition: translate 1.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .cloud { opacity: 0; transition: opacity 0.6s; }
-  /* By plane: everything on the ground waits, and the plane comes in. */
+  /* By plane: the ground sinks, what stands on it sinks faster, and the plane comes in. */
   :global(.fly) .plane-actor { translate: 0 0; }
   :global(.fly) .cloud { opacity: 1; }
-  :global(.fly) :is(.actor:not(.plane-actor), .near) { display: none; }
-  @media (prefers-reduced-motion: reduce) { .plane-actor { transition: none; } }
+  :global(.fly) .scene > :global(svg) { translate: 0 calc(240 * var(--u)); }
+  :global(.fly) :is(.actor:not(.plane-actor), .near) { translate: 0 calc(480 * var(--u)); }
+  @media (prefers-reduced-motion: reduce) { .scene > :global(svg), .actor, .near, .plane-actor { transition: none; } }
   .cloud { position: absolute; left: 50%; bottom: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); will-change: transform; }
 
   @media (max-width: 760px) {
     .train { margin-left: calc(-1380 * var(--u)); }
-    .plane-actor { bottom: calc(300 * var(--u)); }
+    .plane-actor { bottom: calc(420 * var(--u)); }
     .cloud { bottom: calc((var(--y) - 130) * var(--u)); }
   }
 </style>

@@ -10,13 +10,14 @@ type Name = keyof typeof notes;
 const wheels = (name: Name) => notes[name].wheels as { x: number; y: number; d: number }[];
 /** How far each background is slid up, so the near rail stays at one height. */
 const LIFT: Record<string, number> = { himalaya: -2, plains: -10, station: -36, ghats: -36, town: -36, backwater: -36, beach: -36 };
+const look = (name: string) => `--lift: ${LIFT[name]}; --pic: url(${pic(`bg-${name}`)})`;
 const clouds = Array.from({ length: 12 }, (_, i) => ({ x: -0.5 + i * 0.6, y: [600, 700, 520][i % 3], w: [420, 300, 520][i % 3] }));
 const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { name: 'coach-elves-2', wide: 846 }, { name: 'engine', wide: 718 }];
 ---
 
-<div class="scene flip" data-scene="-1"><img src={pic('bg-himalaya')} alt="" style="--lift: -2" /></div>
-{SCENES.map((name, i) => <div class="scene" data-scene={i}><img src={pic(`bg-${name}`)} alt="" loading={i > 2 ? 'lazy' : 'eager'} style={`--lift: ${LIFT[name]}`} /></div>)}
-<div class="scene flip" data-scene="7"><img src={pic('bg-beach')} alt="" loading="lazy" style="--lift: -36" /></div>
+<div class="scene flip" data-scene="-1" style={look('himalaya')}><img src={pic('bg-himalaya')} alt="" /></div>
+{SCENES.map((name, i) => <div class="scene" data-scene={i} style={look(name)}><img src={pic(`bg-${name}`)} alt="" loading={i > 2 ? 'lazy' : 'eager'} /></div>)}
+<div class="scene flip" data-scene="7" style={look('beach')}><img src={pic('bg-beach')} alt="" loading="lazy" /></div>
 {clouds.map((c) => <div class="cloud" data-cloud={c.x} style={`--y: ${c.y}; --w: ${c.w}`}></div>)}
 
 <div class="actor train" data-vehicle="train">
@@ -55,9 +56,13 @@ const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { 
   .scene { position: absolute; left: 50%; bottom: 0; width: calc(1404 * var(--u)); height: 100%; margin-left: calc(-702 * var(--u)); overflow: hidden; will-change: transform; mask-image: linear-gradient(90deg, transparent 8%, #000 17%); }
   .scene img { position: absolute; left: 0; top: calc(var(--lift) * var(--u)); width: 100%; height: calc(936 * var(--u)); object-fit: cover; }
   .scene.flip img { transform: scaleX(-1); }
+  /* More sky above the picture, for when the ground drops away: its top row, stretched. */
+  :global(.fly) .scene::before { content: ''; position: absolute; inset: 0 0 auto; height: calc((240 + var(--lift)) * var(--u) + 2px); background: var(--pic) 50% 0 / 100% 30000%; }
+  :global(.fly) .scene.flip::before { transform: scaleX(-1); }
 
   .actor { position: absolute; left: 50%; will-change: transform; }
-  .actor[data-vehicle] { transition: opacity 0.35s; }
+  .scene img, .actor { transition: translate 1.5s cubic-bezier(0.45, 0, 0.2, 1); }
+  .actor[data-vehicle] { transition: opacity 0.35s, translate 1.5s cubic-bezier(0.45, 0, 0.2, 1); }
   .actor[data-vehicle]:not(.ridden) { opacity: 0; }
   .train { display: flex; align-items: flex-end; width: calc(2654 * var(--u)); margin-left: calc(-1500 * var(--u)); bottom: calc(66 * var(--u)); }
   .part { position: relative; flex: none; width: calc(var(--wide) * var(--u)); margin-right: calc(-5 * var(--u)); }
@@ -74,7 +79,7 @@ const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { 
   .walkers .b { width: 91.4%; }
   .dog .b { width: 90.7%; }
   .walkers[data-frame='a'] .b, .walkers[data-frame='b'] .a { display: none; }
-  .plane-actor { width: calc(900 * var(--u)); margin-left: calc(-450 * var(--u)); bottom: calc(420 * var(--u)); translate: calc(-2000 * var(--u)) 0; transition: translate 1.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .plane-actor { width: calc(900 * var(--u)); margin-left: calc(-450 * var(--u)); bottom: calc(490 * var(--u)); translate: calc(-2000 * var(--u)) 0; transition: translate 1.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .cloud { position: absolute; left: 50%; bottom: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--w) * 0.3 * var(--u)); opacity: 0; transition: opacity 0.6s; background: radial-gradient(closest-side at 32% 62%, #fff, transparent), radial-gradient(closest-side at 58% 45%, #fff, transparent), radial-gradient(closest-side at 76% 66%, #fff, transparent); filter: blur(calc(9 * var(--u))); }
 
   /* At the first station the camera is close and at an angle, so the elves in the windows are large. */
@@ -82,18 +87,20 @@ const train: { name: Name; wide: number }[] = [{ name: 'coach', wide: 1090 }, { 
   .close > * { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 18% 58%; scale: calc(1.02 + (1 - var(--near, 0)) * 0.3); }
   .close .by-train { object-fit: cover; object-position: 82% 40%; }
   .by-plane { display: none; }
-  .by-plane img:first-child { height: 100%; object-fit: cover; }
+  .by-plane img:first-child { height: 100%; object-fit: cover; scale: 1.35; transform-origin: 50% 0; }
   .jet { position: absolute; left: 50%; top: 50%; width: min(86%, calc(1150 * var(--u))); transform: translate(-50%, -46%) scaleX(-1); }
 
   :global(.fly) .plane-actor { translate: 0 0; }
   :global(.fly) .cloud { opacity: 0.9; }
-  :global(.fly) .actor:not(.plane-actor) { display: none; }
+  /* Take-off: the ground sinks, and what stands on it sinks faster. */
+  :global(.fly) .scene img { translate: 0 calc(240 * var(--u)); }
+  :global(.fly) .actor:not(.plane-actor) { translate: 0 calc(420 * var(--u)); }
   :global(.fly) .close .by-train { display: none; }
   :global(.fly) .by-plane { display: block; }
   @media (max-width: 760px) {
     .train { margin-left: calc(-1510 * var(--u)); }
-    .plane-actor { bottom: calc(330 * var(--u)); }
+    .plane-actor { bottom: calc(425 * var(--u)); }
     .cloud { bottom: calc((var(--y) - 130) * var(--u)); }
   }
-  @media (prefers-reduced-motion: reduce) { .plane-actor { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .scene img, .actor, .actor[data-vehicle], .plane-actor { transition: none; } }
 </style>
