@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageTop from '../components/PageTop.astro';
+import { places } from '../lib/data';
+import { credits } from '../lib/photos';
+---
+
+<Base title="Photo credits | Elves' Vacation" description="Who took each photo on this site, and the licence it is shared under.">
+  <PageTop title="Photo credits" text="These people shared their photos on Wikimedia Commons. We cropped them and made them smaller." />
+  <div class="wrap">
+    {places.map((p) => (
+      <section>
+        <h2>{p.name}</h2>
+        <ul>{p.stops.filter((s) => credits[s.id]).map((s) => {
+          const c = credits[s.id];
+          return <li><a href={c.page} rel="noopener">{s.name}</a><span>{c.by}, {c.licenceUrl ? <a href={c.licenceUrl} rel="license noopener">{c.licence}</a> : c.licence}</span></li>;
+        })}</ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: var(--wide); margin-inline: auto; padding: 0 clamp(0.8rem, 4vw, 2rem) 5rem; columns: 24rem; column-gap: 2.5rem; }
+  section { break-inside: avoid; margin-bottom: 1.8rem; }
+  h2 { font-size: 1.5rem; }
+  ul { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+  li { display: grid; line-height: 1.35; overflow-wrap: anywhere; }
+  li > a { font-weight: 650; }
+  span { font-size: var(--size-small); }
+</style>

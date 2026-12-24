@@ -1,6 +1,7 @@
 <!-- One day: how you get there, the stops with the hops between them, and what else is nearby. -->
 <script lang="ts">
   import Board from './Board.svelte';
+  import Photo from './Photo.svelte';
   import Ways from './Ways.svelte';
   import { known, places } from '../lib/data';
   import { arrival, hopBack, hopsOf, node, price, rupees } from '../lib/estimate';
@@ -65,6 +66,7 @@
         {#if hops[i]}<li class="hop">{say(hops[i]!)}</li>{/if}
         <li class="stop" draggable="true" ondragstart={(e) => e.dataTransfer?.setData('text/plain', item.id)}>
           <input type="time" aria-label="Time for {item.name}" value={item.time} onchange={(e) => { if (e.currentTarget.value) { item.time = e.currentTarget.value; sort(); } }} />
+          <div class="photo"><Photo id={item.ref} name={item.name} /></div>
           <div class="body">
             <b>{item.name}</b>
             {#if stop}<p>{stop.note}</p>{/if}
@@ -101,9 +103,12 @@
     <ul class="more">
       {#each more as s (s.id)}
         <li>
-          <div><b>{s.name}</b><p>{s.note}</p></div>
-          <span>{s.cost === null ? '' : s.cost === 0 ? 'Free' : rupees(s.cost)}</span>
-          <button type="button" class="add" aria-label="Add {s.name}" onclick={() => (d.items = byTime([...d.items, itemFrom(s)]))}>Add</button>
+          <Photo id={s.id} name={s.name} />
+          <div class="words"><b>{s.name}</b><p>{s.note}</p></div>
+          <div class="take">
+            <span>{s.cost === null ? '' : s.cost === 0 ? 'Free' : `${rupees(s.cost)} each`}</span>
+            <button type="button" class="add" aria-label="Add {s.name}" onclick={() => (d.items = byTime([...d.items, itemFrom(s)]))}>Add</button>
+          </div>
         </li>
       {/each}
     </ul>
@@ -131,9 +136,11 @@
   input, select { min-height: 44px; padding: 0.3rem 0.6rem; border: 0; border-bottom: 2px solid var(--ink); border-radius: 4px 4px 0 0; background: #eef5f1; font-size: var(--size-body); min-width: 0; }
   .text { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
   ol, ul { list-style: none; margin: 0; padding: 0; }
-  .stop { display: grid; grid-template-columns: 7.2rem 1fr auto; gap: 0.4rem 1rem; align-items: start; padding: 0.7rem 0; cursor: grab; }
+  .stop { display: grid; grid-template-columns: 7.2rem 13.5rem minmax(0, 1fr) auto; gap: 0.4rem 1.1rem; align-items: start; padding: 0.7rem 0; cursor: grab; }
+  .photo:empty { display: none; }
   .stop > input { background: none; border: 0; padding-left: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
   .body { padding-top: 0.5rem; }
+  .body b { font-size: 1.15rem; line-height: 1.25; }
   .body p { font-size: var(--size-small); }
   .meta { font-weight: 600; }
   .meta span { margin-left: 0.8rem; font-weight: 400; }
@@ -145,10 +152,11 @@
   /* The hop is drawn as a piece of railway line. */
   .hop::before { content: ''; position: absolute; left: 0; top: -0.3rem; bottom: -0.3rem; width: 5px; background: repeating-linear-gradient(var(--ink) 0 6px, #fff 6px 12px); box-shadow: 0 0 0 1px var(--ink); }
   .night { background: var(--wall); padding: 0.7rem 0.9rem; border-radius: 6px; max-width: none; }
-  .more li { display: flex; gap: 0.9rem; align-items: center; padding: 0.55rem 0; }
-  .more li + li { border-top: 1px solid #dbe3df; }
-  .more div { flex: 1; }
+  .more { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 1.4rem 1.1rem; }
+  .more li { display: grid; grid-template-rows: auto 1fr auto; gap: 0.5rem; }
+  .more .words b { font-size: 1.1rem; line-height: 1.25; }
   .more p { font-size: var(--size-small); }
+  .take { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-weight: 600; }
   .add { min-height: 44px; min-width: 4rem; border: 0; border-radius: 6px; background: var(--board); color: #111; font-weight: 700; }
   .add:hover { background: #ffd755; }
   form { display: grid; gap: 0.6rem; }
@@ -156,9 +164,14 @@
   .own .wide { flex: 1 1 13rem; }
   .own label:not(.wide) { width: 7.5rem; }
   @media (max-width: 760px) {
-    .stop { grid-template-columns: 6.4rem 1fr; }
-    .stop > input { font-size: 1rem; }
-    .tools { grid-column: 2; }
-    .hop { margin-left: 7.4rem; }
+    .stop { grid-template-columns: 6.6rem minmax(0, 1fr); }
+    .stop > input { font-size: 1.15rem; }
+    .stop .photo { grid-column: 1 / -1; grid-row: 1; }
+    .stop .body { grid-column: 1 / -1; padding-top: 0; }
+    .stop .tools { grid-column: 2; grid-row: 2; justify-self: end; }
+    .hop { margin-left: 1.2rem; }
+    .more { grid-template-columns: minmax(0, 1fr); }
+    .more li { grid-template-columns: 8.4rem minmax(0, 1fr); grid-template-rows: auto auto; gap: 0.3rem 0.9rem; align-items: start; }
+    .more .take { grid-column: 2; }
   }
 </style>

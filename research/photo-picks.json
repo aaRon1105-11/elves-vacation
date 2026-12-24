@@ -1,0 +1,9 @@
+{
+ "amritsar-hall-bazaar": { "skip": true },
+ "jaipur-bapu-bazaar": { "skip": true },
+ "jaisalmer-folklore-museum": { "skip": true },
+ "madurai-modern-restaurant-thali": { "skip": true },
+ "mysuru-chamundi-lookout": { "skip": true },
+ "varanasi-sarnath-dhamek": { "at": "top" },
+ "kanyakumari-thiruvalluvar-statue": { "at": "top" }
+}

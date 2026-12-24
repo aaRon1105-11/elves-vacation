@@ -1,4 +1,5 @@
 ---
+import { to } from '../lib/link';
 interface Props {
   line?: string;
 }
@@ -8,8 +9,10 @@ const { line = 'Prices are estimates, not bookings. Check the fare before you pa
 <footer>
   <p>{line}</p>
   <p>India outline: DataMeet, following the Survey of India. Lettering: Yatra One and Anek.</p>
+  <p><a href={to('/photos')}>Who took the photos</a></p>
 </footer>
 
 <style>
   footer { background: var(--dado); color: #fff; border-top: 6px solid var(--ink); padding: 2rem var(--gutter) 2.5rem; display: grid; gap: 0.4rem; }
+  @media (max-width: 760px) { footer { padding-bottom: 6rem; } }
 </style>

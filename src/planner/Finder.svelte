@@ -2,6 +2,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import IndiaMap, { type Dot } from './IndiaMap.svelte';
+  import Photo from './Photo.svelte';
   import { cities, known, places } from '../lib/data';
   import { estimate, node, price, rupees, signal } from '../lib/estimate';
   import { bestOrder, distance } from '../lib/geo';
@@ -226,6 +227,7 @@
             <li class:open={picked?.id === o.id}>
               <button type="button" class="pick" aria-expanded={picked?.id === o.id} onclick={() => (open = o.id)}>
                 <i class="lamp {o.light}"></i>
+                <span class="thumb"><Photo id={o.stays[0].place} name={o.name} small /></span>
                 <span class="what">{o.name}<small>{o.days} days{o.light === 'stop' ? `, ${rupees(o.total - budget)} over` : ''}</small></span>
                 <b>{rupees(o.total)}</b>
               </button>
@@ -263,6 +265,7 @@
           {#each listed as { p, minutes, fare } (p.id)}
             {@const on = stays.some((s) => s.place === p.id)}
             <li><button type="button" class:on aria-pressed={on} onclick={() => toggle(p.id)}>
+              <span class="thumb"><Photo id={p.id} name={p.name} small /></span>
               <span class="sign"><span lang="hi">{p.hindi}</span>{p.name}</span>
               <span class="reach">{hours(minutes)}, {rupees(fare)} each way</span>
               <span class="act">{on ? 'Added' : 'Add'}</span>
@@ -338,9 +341,10 @@
   .pick { display: flex; align-items: center; gap: 0.9rem; width: 100%; min-height: 56px; padding: 0.5rem 0.7rem; border: 0; background: none; text-align: left; }
   .pick:hover, .places button:hover { background: #fff4cf; }
   .what { flex: 1; font-weight: 600; line-height: 1.25; }
+  .thumb { flex: none; width: 5.2rem; }
   .what small { display: block; font-size: var(--size-small); font-weight: 400; }
   .pick b { font-variant-numeric: tabular-nums; }
-  .more { display: grid; gap: 0.7rem; padding: 0 0.7rem 0.9rem 2.6rem; justify-items: start; }
+  .more { display: grid; gap: 0.7rem; padding: 0.2rem 0.7rem 0.9rem 2.6rem; justify-items: start; }
   .stays li { display: flex; align-items: center; gap: 0.7rem; padding: 0.3rem 0; }
   .num { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; }
   .step { display: flex; align-items: center; gap: 0.3rem; font-variant-numeric: tabular-nums; }
@@ -349,7 +353,7 @@
   .sum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 0.9rem; background: #fff4cf; padding: 0.8rem; border-radius: 6px; }
   .sum p { flex: 1 1 12rem; }
   .places button { display: flex; align-items: center; gap: 0.8rem; width: 100%; min-height: 60px; padding: 0.4rem 0.5rem; border: 0; background: none; text-align: left; }
-  .sign { flex: none; width: 8.6rem; padding: 0.25rem 0.5rem; background: var(--board); border-radius: 3px; font-weight: 700; line-height: 1.2; text-align: center; color: #111; }
+  .sign { flex: none; width: 7.8rem; padding: 0.25rem 0.5rem; background: var(--board); border-radius: 3px; font-weight: 700; line-height: 1.2; text-align: center; color: #111; }
   .sign span { display: block; font-size: 0.9rem; }
   .reach { flex: 1; font-size: var(--size-small); }
   .act { font-weight: 650; }
@@ -377,5 +381,8 @@
     .counters strong { font-size: 1.02rem; line-height: 1.15; }
     .counters span { display: none; }
     .form { background: var(--paper); padding: 1.1rem 0.9rem 5.5rem; }
+    .thumb { width: 4.4rem; }
+    .sign { width: 6.6rem; padding-inline: 0.3rem; }
+    .places button { gap: 0.6rem; }
   }
 </style>
