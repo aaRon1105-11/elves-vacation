@@ -43,7 +43,7 @@
   </svg>
   {#each dots as dot (dot.id)}
     <button
-      type="button" class="dot {dot.tone ?? ''}" class:left={LEFT.has(dot.id)} class:above={ABOVE.has(dot.id)} class:chosen={dot.order !== undefined} class:faint={dot.faint} class:lit={dot.lit} class:swap={SWAP.has(dot.id)} class:named={quiet && MAIN.has(dot.id)}
+      type="button" class="dot {dot.tone ?? ''}" class:left={LEFT.has(dot.id)} class:above={ABOVE.has(dot.id)} class:chosen={dot.order !== undefined} class:faint={dot.faint} class:lit={dot.lit} class:swap={SWAP.has(dot.id)} class:below={dot.id === 'varanasi'} class:named={quiet && MAIN.has(dot.id)}
       style="left: {(x(dot) / india.width) * 100}%; top: {(y(dot) / india.height) * 100}%"
       aria-pressed={dot.order !== undefined} disabled={!onpick} onclick={() => onpick?.(dot.id)}
     ><i>{dot.order ?? ''}</i><span>{dot.name}</span></button>
@@ -86,9 +86,11 @@
     .dot.chosen i { width: 22px; height: 22px; }
     .dot span { font-size: 0.85rem; left: 25px; }
     .dot.left span { right: 25px; }
-    .dot.chosen span { left: 30px; }
-    .dot.left.chosen span { left: auto; right: 30px; }
-    .dot.left.swap span { left: 30px; right: auto; }
+    .dot.chosen span { left: 32px; }
+    .dot.left.chosen span { left: auto; right: 32px; }
+    .dot.left.swap span { left: 25px; right: auto; }
+    .dot.left.swap.chosen span { left: 32px; }
+    .dot.below span { left: 50%; right: auto; top: 26px; translate: -50% 0; }
     .dot:not(.chosen, .faint, .lit, .named):not(:disabled) span { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {

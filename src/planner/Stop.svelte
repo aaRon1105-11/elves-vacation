@@ -46,9 +46,11 @@
   .from { display: flex; gap: 1rem; align-items: baseline; }
   .plate { justify-self: start; }
   /* Computer: the whole card fits beside the picture, so the steps wait for the plan. */
-  @media (min-width: 761px) {
+  @media (min-width: 1000px) {
     .top { grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; align-items: center; }
     .top > :global(.board) { min-width: 0; max-width: 15rem; padding-inline: 1.1rem; }
+  }
+  @media (min-width: 761px) {
     .for { display: inline; margin-left: -0.4rem; }
     .from a { margin-left: auto; }
     :global(.halt .ways button) { min-height: clamp(34px, 4.6svh, 44px); }

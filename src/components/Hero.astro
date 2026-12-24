@@ -83,6 +83,14 @@ const {
   .real h1 { font-size: min(clamp(1.9rem, 1.2rem + 1.7vw, 2.9rem), 5.6svh); max-width: none; }
   .real .board p { margin-top: 0.5rem; font-size: 1.1rem; }
   .real .way { flex: 1 1 13rem; }
+  /* A tablet held upright: less tall, with the elves in view and the photo's words below them. */
+  @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+    .hero { height: max(38rem, min(92svh, 95vw)); }
+    .train { right: calc(-190 * var(--u)); }
+    .photo { object-position: 78% 0; }
+    .real .words { inset: auto var(--gutter) 1.5rem; max-width: none; }
+    .real .board { padding-block: 0.7rem; }
+  }
   /* Phone: the picture is the swipe strip above, so only the words stay here. */
   @media (max-width: 760px) {
     .hero { height: auto; overflow: visible; background: var(--wall); padding: 1.1rem 1rem 0; }

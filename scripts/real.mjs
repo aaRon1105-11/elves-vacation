@@ -30,6 +30,6 @@ for (const [name, { from, box: [left, top, width, height], width: w, wheels }] o
   notes[name] = { ratio: Math.round((width / height) * 10000) / 10000, wheels: wheels.map(([x, y, r]) => ({ x: pct(x - left, width), y: pct(y - top, height), d: pct(r * 2, width) })) };
 }
 for (const n of ['himalaya', 'plains', 'station', 'ghats', 'town', 'backwater', 'beach']) await sharp(`${RAW}/bg-${n}.png`).webp({ quality: 76 }).toFile(`${OUT}/bg-${n}.webp`);
-for (const n of ['angle-train-full', 'angle-train-bg']) await sharp(`${RAW}/${n}.png`).webp({ quality: 80 }).toFile(`${OUT}/${n}.webp`);
+for (const n of ['angle-train-full']) await sharp(`${RAW}/${n}.png`).webp({ quality: 80 }).toFile(`${OUT}/${n}.webp`);
 writeFileSync('src/data/real.json', JSON.stringify(notes, null, 1));
 console.log(JSON.stringify(notes));
