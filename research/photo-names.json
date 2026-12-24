@@ -1,0 +1,295 @@
+{
+ "pages": {
+  "delhi-red-fort": "Red Fort",
+  "delhi-chandni-chowk-paratha": "Gali Paranthe Wali",
+  "delhi-humayuns-tomb": "Humayun's Tomb",
+  "delhi-qutub-minar": "Qutb Minar",
+  "delhi-lotus-temple": "Lotus Temple",
+  "delhi-lodhi-gardens": "Lodi Gardens",
+  "delhi-india-gate": "India Gate",
+  "delhi-dilli-haat": "Dilli Haat",
+  "agra-taj-mahal": "Taj Mahal",
+  "agra-agra-fort": "Agra Fort",
+  "agra-itimad-ud-daulah": "Tomb of I'timād-ud-Daulah",
+  "agra-mehtab-bagh": "Mehtab Bagh",
+  "agra-akbars-tomb": "Akbar's tomb",
+  "agra-jama-masjid": "Jama Masjid, Agra",
+  "agra-petha-sadar": "Petha",
+  "amritsar-golden-temple": "Golden Temple",
+  "amritsar-jallianwala-bagh": "Jallianwala Bagh",
+  "amritsar-partition-museum": "Partition Museum",
+  "amritsar-durgiana-temple": "Durgiana Temple",
+  "amritsar-gobindgarh-fort": "Gobindgarh Fort",
+  "amritsar-wagah-border": "Attari–Wagah border ceremony",
+  "shimla-the-ridge": "The Ridge, Shimla",
+  "shimla-mall-road": "Mall Road, Shimla",
+  "shimla-christ-church": "Christ Church, Shimla",
+  "shimla-jakhoo-temple": "Jakhu Temple",
+  "shimla-viceregal-lodge": "Rashtrapati Niwas",
+  "shimla-state-museum": "Himachal State Museum",
+  "shimla-lakkar-bazaar": "Lakkar Bazaar",
+  "rishikesh-triveni-ghat": "Triveni Ghat",
+  "rishikesh-parmarth-niketan": "Parmarth Niketan",
+  "rishikesh-chaurasi-kutia": "Beatles Ashram",
+  "rishikesh-ram-jhula": "Ram Jhula",
+  "rishikesh-lakshman-jhula": "Lakshman Jhula",
+  "rishikesh-janki-setu": "Janki Setu",
+  "varanasi-dashashwamedh-ghat": "Dashashwamedh Ghat",
+  "varanasi-assi-ghat": "Assi Ghat",
+  "varanasi-kashi-vishwanath": "Kashi Vishwanath Temple",
+  "varanasi-manikarnika-ghat": "Manikarnika Ghat",
+  "varanasi-sarnath-dhamek": "Dhamek Stupa",
+  "varanasi-ramnagar-fort": "Ramnagar Fort",
+  "varanasi-malaiyyo-kachori": "Kachori",
+  "jaipur-amber-fort": "Amber Fort",
+  "jaipur-hawa-mahal": "Hawa Mahal",
+  "jaipur-city-palace": "City Palace, Jaipur",
+  "jaipur-albert-hall": "Albert Hall Museum",
+  "jaipur-nahargarh-fort": "Nahargarh Fort",
+  "jaipur-birla-mandir": "Birla Mandir, Jaipur",
+  "jaisalmer-fort": "Jaisalmer Fort",
+  "jaisalmer-patwon-haveli": "Patwon Ki Haveli",
+  "jaisalmer-gadisar-lake": "Gadisar Lake",
+  "jaisalmer-bada-bagh": "Bada Bagh",
+  "jaisalmer-anchal-sweets": "Laddu",
+  "udaipur-city-palace": "City Palace, Udaipur",
+  "udaipur-jagdish-temple": "Jagdish Temple, Udaipur",
+  "udaipur-natraj-thali": "Thali",
+  "udaipur-saheliyon-ki-bari": "Saheliyon-ki-Bari",
+  "udaipur-ahar-cenotaphs": "Ahar Cenotaphs",
+  "udaipur-sajjangarh": "Monsoon Palace",
+  "udaipur-bagore-ki-haveli": "Bagore-ki-Haveli",
+  "bhuj-aina-mahal": "Aina Mahal",
+  "bhuj-prag-mahal": "Prag Mahal",
+  "bhuj-kutch-museum": "Kutch Museum",
+  "bhuj-hamirsar-lake": "Hamirsar Lake",
+  "bhuj-bhujodi-village": "Bhujodi",
+  "bhuj-bhujiyo-hill": "Bhujia Fort",
+  "bhuj-white-rann-dhordo": "Great Rann of Kutch",
+  "bhuj-binharif-dabeli": "Dabeli",
+  "mumbai-gateway-of-india": "Gateway of India",
+  "mumbai-elephanta-caves": "Elephanta Caves",
+  "mumbai-csmvs-museum": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+  "mumbai-crawford-market": "Crawford Market",
+  "mumbai-haji-ali-dargah": "Haji Ali Dargah",
+  "mumbai-marine-drive": "Marine Drive, Mumbai",
+  "mumbai-girgaon-chowpatty": "Girgaon Chowpatty",
+  "mumbai-bademiya-colaba": "Seekh kebab",
+  "goa-immaculate-conception": "Our Lady of the Immaculate Conception Church, Goa",
+  "goa-fontainhas": "Fontainhas, Goa",
+  "goa-basilica-bom-jesus": "Basilica of Bom Jesus",
+  "goa-se-cathedral": "Se Cathedral",
+  "goa-fort-aguada": "Fort Aguada",
+  "goa-miramar-beach": "Miramar, Goa",
+  "goa-mapusa-market": "Mapusa",
+  "goa-viva-panjim": "Goan cuisine",
+  "gokarna-mahabaleshwar-temple": "Mahabaleshwar Temple, Gokarna",
+  "gokarna-om-beach": "Om Beach",
+  "gokarna-mirjan-fort": "Mirjan Fort",
+  "hampi-virupaksha-temple": "Virupaksha Temple, Hampi",
+  "hampi-vittala-temple": "Vijaya Vitthala Temple",
+  "hampi-lotus-mahal": "Lotus Mahal",
+  "mysuru-palace": "Mysore Palace",
+  "mysuru-zoo": "Mysore Zoo",
+  "mysuru-chamundeshwari-temple": "Chamundeshwari Temple",
+  "mysuru-chamundi-lookout": "Chamundi Hills",
+  "mysuru-jaganmohan-palace": "Jaganmohan Palace",
+  "mysuru-brindavan-gardens": "Brindavan Gardens",
+  "mysuru-karanji-lake": "Karanji Lake",
+  "mysuru-gayathri-tiffin-room": "Masala dosa",
+  "kochi-chinese-fishing-nets": "Shore operated lift net",
+  "kochi-st-francis-church": "St. Francis Church, Kochi",
+  "kochi-mattancherry-palace": "Mattancherry Palace",
+  "kochi-paradesi-synagogue": "Paradesi Synagogue",
+  "kochi-kayees-biriyani": "Biryani",
+  "kochi-kathakali-centre": "Kathakali",
+  "munnar-eravikulam-park": "Eravikulam National Park",
+  "munnar-mattupetty-dam": "Mattupetty Dam",
+  "munnar-top-station": "Top Station",
+  "munnar-thirumeni-cultural-centre": "Kalaripayattu",
+  "munnar-saravana-bhavan": "Sadhya",
+  "varkala-papanasam-beach": "Varkala Beach",
+  "varkala-janardanaswamy-temple": "Janardanaswamy Temple",
+  "varkala-sivagiri-mutt": "Sivagiri, Kerala",
+  "varkala-edava-beach": "Edava",
+  "varkala-anchuthengu-fort": "Anchuthengu Fort",
+  "kanyakumari-bhagavathi-temple": "Bhagavathy Amman Temple",
+  "kanyakumari-vivekananda-rock": "Vivekananda Rock Memorial",
+  "kanyakumari-thiruvalluvar-statue": "Thiruvalluvar Statue",
+  "kanyakumari-vattakottai-fort": "Vattakottai Fort",
+  "kanyakumari-our-lady-of-ransom": "Our Lady of Ransom Church, Kanyakumari",
+  "madurai-meenakshi-temple": "Meenakshi Temple",
+  "madurai-thirumalai-nayakkar-mahal": "Thirumalai Nayakkar Mahal",
+  "madurai-gandhi-memorial-museum": "Gandhi Memorial Museum, Madurai",
+  "madurai-koodal-azhagar-temple": "Koodal Azhagar temple",
+  "madurai-kazimar-big-mosque": "Kazimar Big Mosque",
+  "madurai-vandiyur-mariamman-teppakulam": "Vandiyur Mariamman Teppakulam",
+  "madurai-modern-restaurant-thali": "Tamil cuisine",
+  "hyderabad-charminar": "Charminar",
+  "hyderabad-chowmahalla-palace": "Chowmahalla Palace",
+  "hyderabad-salar-jung-museum": "Salar Jung Museum",
+  "hyderabad-laad-bazaar": "Laad Bazaar",
+  "hyderabad-golconda-fort": "Golconda Fort",
+  "hyderabad-birla-mandir": "Birla Mandir, Hyderabad",
+  "hyderabad-lumbini-park": "Lumbini Park",
+  "hyderabad-irani-chai-nimrah": "Osmania Biscuit",
+  "puri-jagannath-temple": "Jagannath Temple, Puri",
+  "puri-gundicha-temple": "Gundicha Temple",
+  "puri-konark-sun-temple": "Konark Sun Temple",
+  "puri-netaji-museum": "Netaji Birth Place Museum",
+  "puri-beach": "Puri Beach",
+  "puri-chhena-poda-swargadwar": "Chhena poda",
+  "kolkata-victoria-memorial": "Victoria Memorial, Kolkata",
+  "kolkata-st-pauls-cathedral": "St. Paul's Cathedral, Kolkata",
+  "kolkata-indian-museum": "Indian Museum",
+  "kolkata-new-market": "New Market, Kolkata",
+  "kolkata-prinsep-ghat": "Prinsep Ghat",
+  "kolkata-park-street-christmas-lights": "Park Street, Kolkata",
+  "kolkata-flurys-park-street": "Flurys",
+  "darjeeling-tiger-hill": "Tiger Hill, Darjeeling",
+  "darjeeling-batasia-loop": "Batasia Loop",
+  "darjeeling-ghum-monastery": "Ghum Monastery",
+  "darjeeling-padmaja-naidu-zoo": "Padmaja Naidu Himalayan Zoological Park",
+  "darjeeling-happy-valley-tea": "Happy Valley Tea Estate",
+  "darjeeling-japanese-peace-pagoda": "Japanese Peace Pagoda, Darjeeling",
+  "darjeeling-observatory-hill": "Mahakal Temple, Darjeeling",
+  "shillong-umiam-lake": "Umiam Lake",
+  "shillong-don-bosco-museum": "Don Bosco Centre for Indigenous Cultures",
+  "shillong-wards-lake": "Ward's Lake",
+  "shillong-cathedral-mary-help": "Cathedral of Mary Help of Christians, Shillong",
+  "shillong-elephant-falls": "Elephant Falls",
+  "shillong-lady-hydari-park": "Lady Hydari Park",
+  "shillong-trattoria-khasi-food": "Jadoh"
+ },
+ "ask": {
+  "agra-taj-ganj": [
+   "Taj Ganj market Agra",
+   "Taj Ganj"
+  ],
+  "amritsar-hall-bazaar": [
+   "Hall Bazaar Amritsar",
+   "Hall Gate Amritsar"
+  ],
+  "amritsar-kesar-da-dhaba": [
+   "Kesar Da Dhaba",
+   "Amritsari kulcha"
+  ],
+  "shimla-ashiana-goofa": [
+   "Shimla restaurant Ridge",
+   "Himachali food siddu",
+   "Himachali dham"
+  ],
+  "rishikesh-chotiwala": [
+   "Chotiwala Rishikesh"
+  ],
+  "rishikesh-bharat-mandir": [
+   "Bharat Mandir Rishikesh"
+  ],
+  "varanasi-vishwanath-gali": [
+   "Vishwanath Gali Varanasi",
+   "Varanasi lane shops"
+  ],
+  "jaipur-rawat-kachori": [
+   "Pyaaz kachori",
+   "Kachori Jaipur"
+  ],
+  "jaipur-bapu-bazaar": [
+   "Bapu Bazaar Jaipur",
+   "Jaipur bazaar"
+  ],
+  "jaisalmer-folklore-museum": [
+   "Jaisalmer museum",
+   "Desert Culture Centre Jaisalmer"
+  ],
+  "jaisalmer-jain-temples": [
+   "Jain temple Jaisalmer Fort"
+  ],
+  "jaisalmer-sam-sand-dunes": [
+   "Sam sand dunes Jaisalmer camel"
+  ],
+  "udaipur-hathi-pol-bazaar": [
+   "Hathi Pol Udaipur",
+   "Udaipur bazaar street"
+  ],
+  "gokarna-namaste-cafe": [
+   "Om Beach Gokarna cafe",
+   "Gokarna beach shack"
+  ],
+  "gokarna-maha-ganapati-temple": [
+   "Ganapati temple Gokarna",
+   "Gokarna temple street"
+  ],
+  "gokarna-kudle-beach": [
+   "Kudle Beach Gokarna"
+  ],
+  "gokarna-half-moon-beach": [
+   "Half Moon Beach Gokarna"
+  ],
+  "hampi-hemakuta-hill": [
+   "Hemakuta Hill Hampi temples"
+  ],
+  "hampi-royal-enclosure": [
+   "Royal Enclosure Hampi",
+   "Mahanavami Dibba Hampi"
+  ],
+  "hampi-matanga-hill": [
+   "Matanga Hill Hampi view"
+  ],
+  "hampi-bazaar-thali": [
+   "Hampi Bazaar"
+  ],
+  "kochi-park-jetty-ferry": [
+   "Fort Kochi ferry boat",
+   "Ernakulam boat jetty ferry"
+  ],
+  "kochi-spice-market": [
+   "Mattancherry spice shop",
+   "Jew Town Kochi spices"
+  ],
+  "munnar-tea-museum": [
+   "Tea Museum Munnar",
+   "Munnar tea factory"
+  ],
+  "munnar-echo-point": [
+   "Echo Point Munnar"
+  ],
+  "munnar-floriculture-centre": [
+   "Floriculture Munnar",
+   "Munnar flower garden"
+  ],
+  "varkala-kappil-lagoon": [
+   "Kappil beach Varkala",
+   "Kappil lake"
+  ],
+  "varkala-north-cliff-seafood": [
+   "Varkala cliff restaurants",
+   "Varkala North Cliff"
+  ],
+  "kanyakumari-gandhi-mandapam": [
+   "Gandhi Mandapam Kanyakumari",
+   "Gandhi Memorial Kanyakumari"
+  ],
+  "kanyakumari-government-museum": [
+   "Government Museum Kanyakumari",
+   "Kanyakumari museum"
+  ],
+  "kanyakumari-thali-triveni-sangam": [
+   "South Indian meals banana leaf",
+   "South Indian thali"
+  ],
+  "puri-lighthouse": [
+   "Puri lighthouse"
+  ],
+  "puri-beach-market": [
+   "Puri beach shops",
+   "Puri beach market"
+  ],
+  "darjeeling-glenarys-bakery": [
+   "Glenary's Darjeeling",
+   "Glenarys"
+  ],
+  "shillong-police-bazaar": [
+   "Police Bazar Shillong"
+  ]
+ }
+}

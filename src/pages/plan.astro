@@ -1,8 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Planner from '../planner/Planner.svelte';
+import PriceSources from '../components/PriceSources.astro';
 ---
 
 <Base title="Plan a trip | Elves' Vacation">
   <Planner client:only="svelte" />
+  <div class="sources"><PriceSources /></div>
 </Base>
+
+<style>
+  .sources { display: none; }
+  :global(#main[data-plan='prices']) .sources { display: block; }
+</style>

@@ -33,7 +33,7 @@ export interface Place extends Point {
   onward: { mode: Hop; to: string; km: number; minutes: number; cost: number | null; note?: string; source: string };
   air: { airport: string; code: string; roadKm: number };
   season: { best: string; lateDecember: string; source: string };
-  costs: { room: Tiers; food: Tiers; local: Tiers; source: string };
+  costs: { room: Tiers; food: Tiers; local: Tiers; source: string; foodCity: string | null };
   stops: Stop[];
 }
 

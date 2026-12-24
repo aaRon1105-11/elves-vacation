@@ -42,16 +42,17 @@
     "treat": 10692
    },
    "food": {
-    "saver": 677,
-    "comfort": 1714,
-    "treat": 4338
+    "saver": 750,
+    "comfort": 1375,
+    "treat": 2375
    },
    "local": {
     "saver": 158,
     "comfort": 408,
     "treat": 1076
    },
-   "source": "https://www.budgetyourtrip.com/india/delhi"
+   "source": "https://www.budgetyourtrip.com/india/delhi",
+   "foodCity": "Delhi"
   },
   "stops": [
    {
@@ -203,16 +204,17 @@
     "treat": 6858
    },
    "food": {
-    "saver": 918,
-    "comfort": 2259,
-    "treat": 5352
+    "saver": 600,
+    "comfort": 1050,
+    "treat": 1800
    },
    "local": {
     "saver": 344,
     "comfort": 863,
     "treat": 2136
    },
-   "source": "https://www.budgetyourtrip.com/india/agra"
+   "source": "https://www.budgetyourtrip.com/india/agra",
+   "foodCity": "Agra"
   },
   "stops": [
    {
@@ -364,16 +366,17 @@
     "treat": 7234
    },
    "food": {
-    "saver": 1192,
-    "comfort": 2706,
-    "treat": 5060
+    "saver": 400,
+    "comfort": 800,
+    "treat": 1400
    },
    "local": {
     "saver": 610,
     "comfort": 1372,
     "treat": 2471
    },
-   "source": "https://www.budgetyourtrip.com/india/amritsar"
+   "source": "https://www.budgetyourtrip.com/india/amritsar",
+   "foodCity": "Amritsar"
   },
   "stops": [
    {
@@ -534,7 +537,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Shimla"
+   "source": "https://en.wikivoyage.org/wiki/Shimla",
+   "foodCity": null
   },
   "stops": [
    {
@@ -686,16 +690,17 @@
     "treat": null
    },
    "food": {
-    "saver": null,
-    "comfort": null,
-    "treat": null
+    "saver": 600,
+    "comfort": 863,
+    "treat": 1425
    },
    "local": {
     "saver": null,
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Rishikesh"
+   "source": "https://en.wikivoyage.org/wiki/Rishikesh",
+   "foodCity": "Dehradun"
   },
   "stops": [
    {
@@ -847,16 +852,17 @@
     "treat": 6322
    },
    "food": {
-    "saver": 401,
-    "comfort": 1032,
-    "treat": 2716
+    "saver": 340,
+    "comfort": 670,
+    "treat": 1170
    },
    "local": {
     "saver": 156,
     "comfort": 413,
     "treat": 1147
    },
-   "source": "https://www.budgetyourtrip.com/india/varanasi"
+   "source": "https://www.budgetyourtrip.com/india/varanasi",
+   "foodCity": "Varanasi"
   },
   "stops": [
    {
@@ -1008,16 +1014,17 @@
     "treat": 3592
    },
    "food": {
-    "saver": 303,
-    "comfort": 727,
-    "treat": 1617
+    "saver": 700,
+    "comfort": 950,
+    "treat": 1550
    },
    "local": {
     "saver": 52,
     "comfort": 122,
     "treat": 256
    },
-   "source": "https://www.budgetyourtrip.com/india/jaipur"
+   "source": "https://www.budgetyourtrip.com/india/jaipur",
+   "foodCity": "Jaipur"
   },
   "stops": [
    {
@@ -1169,16 +1176,17 @@
     "treat": null
    },
    "food": {
-    "saver": null,
-    "comfort": null,
-    "treat": null
+    "saver": 450,
+    "comfort": 525,
+    "treat": 825
    },
    "local": {
     "saver": null,
     "comfort": null,
     "treat": null
    },
-   "source": "https://www.budgetyourtrip.com/india/jaisalmer"
+   "source": "https://www.budgetyourtrip.com/india/jaisalmer",
+   "foodCity": "Jodhpur"
   },
   "stops": [
    {
@@ -1330,16 +1338,17 @@
     "treat": null
    },
    "food": {
-    "saver": null,
-    "comfort": null,
-    "treat": null
+    "saver": 500,
+    "comfort": 1075,
+    "treat": 1900
    },
    "local": {
     "saver": null,
     "comfort": null,
     "treat": null
    },
-   "source": "https://www.budgetyourtrip.com/india/udaipur"
+   "source": "https://www.budgetyourtrip.com/india/udaipur",
+   "foodCity": "Udaipur"
   },
   "stops": [
    {
@@ -1491,16 +1500,17 @@
     "treat": null
    },
    "food": {
-    "saver": null,
-    "comfort": null,
-    "treat": null
+    "saver": 400,
+    "comfort": 875,
+    "treat": 1550
    },
    "local": {
     "saver": null,
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Bhuj"
+   "source": "https://en.wikivoyage.org/wiki/Bhuj",
+   "foodCity": "Rajkot"
   },
   "stops": [
    {
@@ -1652,16 +1662,17 @@
     "treat": 14514
    },
    "food": {
-    "saver": 1187,
-    "comfort": 3637,
-    "treat": 12843
+    "saver": 1000,
+    "comfort": 1625,
+    "treat": 2750
    },
    "local": {
     "saver": 225,
     "comfort": 614,
     "treat": 1811
    },
-   "source": "https://www.budgetyourtrip.com/india/mumbai"
+   "source": "https://www.budgetyourtrip.com/india/mumbai",
+   "foodCity": "Mumbai"
   },
   "stops": [
    {
@@ -1813,16 +1824,17 @@
     "treat": null
    },
    "food": {
-    "saver": null,
-    "comfort": null,
-    "treat": null
+    "saver": 600,
+    "comfort": 1050,
+    "treat": 1800
    },
    "local": {
     "saver": null,
     "comfort": null,
     "treat": null
    },
-   "source": "https://www.budgetyourtrip.com/india/goa"
+   "source": "https://www.budgetyourtrip.com/india/goa",
+   "foodCity": "Panaji"
   },
   "stops": [
    {
@@ -1983,7 +1995,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Gokarna"
+   "source": "https://en.wikivoyage.org/wiki/Gokarna",
+   "foodCity": null
   },
   "stops": [
    {
@@ -2117,9 +2130,9 @@
   },
   "costs": {
    "room": {
-    "saver": 400,
-    "comfort": 3379,
-    "treat": 5589
+    "saver": 800,
+    "comfort": 3119,
+    "treat": 5159
    },
    "food": {
     "saver": null,
@@ -2131,7 +2144,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://kstdc.co/hotels/hotel-mayura-bhuvaneshwari-hampi/"
+   "source": "https://kstdc.co/hotels/hotel-mayura-bhuvaneshwari-hampi/",
+   "foodCity": null
   },
   "stops": [
    {
@@ -2265,9 +2279,9 @@
   },
   "costs": {
    "room": {
-    "saver": 1329,
-    "comfort": 2469,
-    "treat": 3039
+    "saver": 1259,
+    "comfort": 2339,
+    "treat": 2879
    },
    "food": {
     "saver": null,
@@ -2279,7 +2293,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://kstdc.co/hotels/hotel-mayura-hoysala-mysuru/"
+   "source": "https://kstdc.co/hotels/hotel-mayura-hoysala-mysuru/",
+   "foodCity": null
   },
   "stops": [
    {
@@ -2431,16 +2446,17 @@
     "treat": 3000
    },
    "food": {
-    "saver": null,
-    "comfort": null,
-    "treat": null
+    "saver": 270,
+    "comfort": 585,
+    "treat": 1035
    },
    "local": {
     "saver": null,
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Kochi"
+   "source": "https://en.wikivoyage.org/wiki/Kochi",
+   "foodCity": "Kochi"
   },
   "stops": [
    {
@@ -2601,7 +2617,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Munnar"
+   "source": "https://en.wikivoyage.org/wiki/Munnar",
+   "foodCity": null
   },
   "stops": [
    {
@@ -2762,7 +2779,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Varkala"
+   "source": "https://en.wikivoyage.org/wiki/Varkala",
+   "foodCity": null
   },
   "stops": [
    {
@@ -2910,7 +2928,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Kanyakumari"
+   "source": "https://en.wikivoyage.org/wiki/Kanyakumari",
+   "foodCity": null
   },
   "stops": [
    {
@@ -3071,7 +3090,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Madurai"
+   "source": "https://en.wikivoyage.org/wiki/Madurai",
+   "foodCity": null
   },
   "stops": [
    {
@@ -3210,16 +3230,17 @@
     "treat": 6610
    },
    "food": {
-    "saver": 1115,
-    "comfort": 2549,
-    "treat": 4871
+    "saver": null,
+    "comfort": null,
+    "treat": null
    },
    "local": {
     "saver": 471,
     "comfort": 1087,
     "treat": 2143
    },
-   "source": "https://www.budgetyourtrip.com/india/hyderabad"
+   "source": "https://www.budgetyourtrip.com/india/hyderabad",
+   "foodCity": null
   },
   "stops": [
    {
@@ -3380,7 +3401,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Puri"
+   "source": "https://en.wikivoyage.org/wiki/Puri",
+   "foodCity": null
   },
   "stops": [
    {
@@ -3541,7 +3563,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Kolkata/Esplanade"
+   "source": "https://en.wikivoyage.org/wiki/Kolkata/Esplanade",
+   "foodCity": null
   },
   "stops": [
    {
@@ -3689,7 +3712,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Darjeeling"
+   "source": "https://en.wikivoyage.org/wiki/Darjeeling",
+   "foodCity": null
   },
   "stops": [
    {
@@ -3850,7 +3874,8 @@
     "comfort": null,
     "treat": null
    },
-   "source": "https://en.wikivoyage.org/wiki/Shillong"
+   "source": "https://en.wikivoyage.org/wiki/Shillong",
+   "foodCity": null
   },
   "stops": [
    {

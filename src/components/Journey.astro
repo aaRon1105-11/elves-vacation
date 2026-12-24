@@ -11,9 +11,9 @@ import Stop from '../planner/Stop.svelte';
 import { SCENES } from '../lib/journey';
 import { ELF_NAMES } from '../art/elves';
 
-// One halt for each scene, north to south. The first is the top of the page.
+// One halt for each scene, north to south. The first is where a phone starts; a computer has the big picture there.
 const halts = [
-  { place: null, name: 'Himalaya', line: '' },
+  { place: 'shimla', name: 'Shimla', line: 'The workshop is shut. The elves are off to see India, and the first train leaves from the snow.' },
   { place: 'agra', name: 'Agra', line: 'Mustard fields, cold mornings, and the Taj before the fog lifts.' },
   { place: 'mumbai', name: 'Mumbai', line: 'The train ends here. The city does not.' },
   { place: 'goa', name: 'Goa', line: 'Down through the ghats. In December, paper stars hang outside the houses.' },
@@ -69,9 +69,9 @@ const poles = Array.from({ length: 13 }, (_, i) => -0.3 + i * 0.2);
       </ol>
     </div>
     <div class="halts">
-      {halts.map((h) => (
-        <div class="halt" data-stop={h.name}>
-          {h.place && <Stop client:visible place={h.place} line={h.line} />}
+      {halts.map((h, i) => (
+        <div class:list={['halt', { shown: i === 0 }]} data-stop={h.name}>
+          <Stop client:visible place={h.place} line={h.line} />
         </div>
       ))}
     </div>
@@ -135,7 +135,7 @@ const poles = Array.from({ length: 13 }, (_, i) => -0.3 + i * 0.2);
     .bar button { display: grid; place-items: center; width: 56px; height: 44px; border: 0; background: none; color: inherit; }
     .bar button:disabled { opacity: 0.3; }
     .halts { display: contents; }
-    .halt { display: none; position: static; width: auto; max-height: none; border-radius: 0; padding: 1.2rem 1rem 2.5rem; min-height: 59svh; align-content: start; background: var(--wall); }
+    .halt { display: none; position: static; width: auto; max-height: none; border-radius: 0; padding: 1.2rem 1rem 5.5rem; min-height: 59svh; align-content: start; background: var(--wall); }
     .halt.shown:not(:empty) { display: grid; }
   }
 </style>

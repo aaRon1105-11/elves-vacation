@@ -1,6 +1,6 @@
 <!-- India, with a station dot for each place and routes drawn the way printed maps draw a railway line. -->
 <script lang="ts" module>
-  export interface Dot { id: string; name: string; lat: number; lon: number; tone?: 'go' | 'caution' | 'stop'; order?: number; faint?: boolean }
+  export interface Dot { id: string; name: string; lat: number; lon: number; tone?: 'go' | 'caution' | 'stop'; order?: number; faint?: boolean; lit?: boolean }
 </script>
 <script lang="ts">
   import india from '../data/india.json';
@@ -10,6 +10,11 @@
 
   const LEFT = new Set(['mumbai', 'goa', 'gokarna', 'kochi', 'varkala', 'udaipur', 'jaisalmer', 'bhuj', 'delhi', 'jaipur', 'mysuru', 'amritsar', 'pune', 'surat', 'mangaluru', 'kozhikode', 'thiruvananthapuram']);
   const ABOVE = new Set(['shimla', 'darjeeling', 'munnar']);
+  /** On a phone these names have room on the right. */
+  const SWAP = new Set(['jaipur', 'udaipur', 'delhi']);
+  /** Named on a phone before anything is chosen. */
+  const MAIN = new Set(['delhi', 'mumbai', 'kolkata', 'hyderabad', 'kochi', 'varanasi', 'amritsar', 'shillong', 'puri', 'goa', 'bhuj', 'madurai']);
+  const quiet = $derived(!dots.some((d) => d.order !== undefined || d.lit));
   const x = (p: Point) => (p.lon - india.lon) * india.scale;
   const y = (p: Point) => ((india.lat - p.lat) / india.cos) * india.scale;
   /** Joins the stops with gentle bends, as a line on a map would run. */
@@ -24,7 +29,7 @@
   const d = $derived(route.length > 1 ? line(route) : '');
 </script>
 
-<div class="map" role="group" aria-label={label}>
+<div class="map" role="group" aria-label={label} style="--w: {india.width}; --h: {india.height}">
   <svg viewBox="0 0 {india.width} {india.height}" aria-hidden="true">
     <path d={india.path} class="land" />
     {#each others as pts}<path d={line(pts)} class="other" />{/each}
@@ -38,7 +43,7 @@
   </svg>
   {#each dots as dot (dot.id)}
     <button
-      type="button" class="dot {dot.tone ?? ''}" class:left={LEFT.has(dot.id)} class:above={ABOVE.has(dot.id)} class:chosen={dot.order !== undefined} class:faint={dot.faint}
+      type="button" class="dot {dot.tone ?? ''}" class:left={LEFT.has(dot.id)} class:above={ABOVE.has(dot.id)} class:chosen={dot.order !== undefined} class:faint={dot.faint} class:lit={dot.lit} class:swap={SWAP.has(dot.id)} class:named={quiet && MAIN.has(dot.id)}
       style="left: {(x(dot) / india.width) * 100}%; top: {(y(dot) / india.height) * 100}%"
       aria-pressed={dot.order !== undefined} disabled={!onpick} onclick={() => onpick?.(dot.id)}
     ><i>{dot.order ?? ''}</i><span>{dot.name}</span></button>
@@ -68,12 +73,19 @@
   .dot.stop i { background: var(--stop); }
   .dot.chosen i { width: 24px; height: 24px; background: var(--red); }
   .dot.faint { opacity: 0.55; }
+  .dot.lit { z-index: 1; }
+  .dot.lit i { width: 22px; height: 22px; }
   .dot:not(:disabled):hover i { box-shadow: 0 0 0 5px var(--ink); }
   .dot:disabled { color: inherit; cursor: default; }
-  @media (max-width: 640px) {
-    .dot span { font-size: 0.78rem; left: 22px; }
-    .dot.left span { right: 22px; }
-    .dot i { width: 11px; height: 11px; }
+  /* Phone: the map fills the height of the strip, and only names the places that matter now. */
+  @media (max-width: 760px) {
+    .map { justify-self: center; width: auto; height: 100%; aspect-ratio: var(--w) / var(--h); max-width: 100%; }
+    .dot i { width: 12px; height: 12px; box-shadow: 0 0 0 2px var(--ink); }
+    .dot.chosen i { width: 22px; height: 22px; }
+    .dot span { font-size: 0.85rem; left: 25px; }
+    .dot.left span { right: 25px; }
+    .dot.left.swap span { left: 25px; right: auto; }
+    .dot:not(.chosen, .faint, .lit, .named):not(:disabled) span { opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rail, .ties { animation: none; }

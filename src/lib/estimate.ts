@@ -64,6 +64,7 @@ export function hopBack(day: Day, trip: Trip, k: Known): Step | null {
 
 const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
 const LONG = new Set(['train', 'flight']);
+const MEALS: Record<Style, string> = { saver: 'two simple meals a day', comfort: 'a simple meal and a restaurant meal a day', treat: 'a simple breakfast and two restaurant meals a day' };
 
 export function estimate(trip: Trip, k: Known): Estimate {
   const rooms = Math.ceil(trip.people / 2);
@@ -106,7 +107,7 @@ export function estimate(trip: Trip, k: Known): Estimate {
   for (const s of back) if (LONG.has(s.mode) || !backLong) how.travel.push(`${s.from} to ${s.to}: ${s.mode}, about ${s.km} km, ${rupees(s.cost)}`);
 
   how.stay.push(`${nights} ${nights === 1 ? 'night' : 'nights'}, ${rooms} ${rooms === 1 ? 'room' : 'rooms'} for two.`);
-  how.food.push(`${trip.days.length} days of meals for ${trip.people}.`);
+  how.food.push(`${trip.days.length} days for ${trip.people}, each with ${MEALS[trip.style]}.`);
   how.around.push('Autos, buses, cabs and ferries between the stops, and to and from the stations.');
   how.todo.push('Entry fees and food stops, for everyone.');
   if (averaged.room.size) how.stay.push(`No room price found for ${[...averaged.room].join(', ')}, so this uses the average of our other places.`);

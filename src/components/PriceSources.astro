@@ -43,9 +43,15 @@ const unknown = stops.filter((s) => s.cost === null).length;
 
   <section>
     <h2>Rooms and food</h2>
-    <p>Where a place has its own price, we use it. Where we found none, we use the average of the places that have one, and the plan says so next to the number.</p>
+    <p>Food uses two prices from Numbeo for each city: a meal at a simple restaurant, and a meal for two at a mid-range one. Low cost is two simple meals a day. Middle is one simple meal and one restaurant meal. Comfortable is a simple breakfast and two restaurant meals.</p>
+    <p>Where we found no price for a place, we use the average of the places that have one, and the plan says so next to the number.</p>
     <ul class="plain two">
-      {places.map((p) => <li><b>{p.name}</b> {p.costs.room.comfort || p.costs.room.saver ? <a href={p.costs.source} rel="noopener">{host(p.costs.source)}</a> : 'uses the average'}</li>)}
+      {places.map((p) => (
+        <li><b>{p.name}</b><br />
+          Rooms: {p.costs.room.comfort || p.costs.room.saver ? <a href={p.costs.source} rel="noopener">{host(p.costs.source)}</a> : 'our average'}<br />
+          Food: {p.costs.foodCity ? <a href={`https://www.numbeo.com/cost-of-living/in/${p.costs.foodCity}?displayCurrency=INR`} rel="noopener">Numbeo, {p.costs.foodCity}</a> : 'our average'}
+        </li>
+      ))}
     </ul>
   </section>
 

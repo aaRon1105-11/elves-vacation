@@ -32,7 +32,7 @@
       </details></li>
     {/each}
   </ul>
-  <p class="src"><a href={to('/costs')}>Where these prices come from</a></p>
+  <p class="src"><a href={to('/plan#prices')}>Where these prices come from</a></p>
 
   <details class="change">
     <summary>Change dates, people or budget</summary>

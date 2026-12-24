@@ -5,6 +5,15 @@ const drop = (k, v) => (k === 'quote' || k === 'quotes' ? undefined : v);
 const all = ['a', 'b', 'c', 'd'].flatMap((x) => read(`research/places-${x}.json`));
 const seen = new Set();
 const places = all.filter((p) => !seen.has(p.id) && seen.add(p.id) && p.stops.length >= 5);
+// Food for one person for a day. Low cost: two simple meals. Middle: a simple meal and a restaurant one. Comfortable: a simple breakfast and two restaurant meals.
+const meals = JSON.parse(readFileSync('research/meals.json', 'utf8'));
+const rooms = JSON.parse(readFileSync('research/rooms.json', 'utf8'));
+for (const p of places) {
+  const m = meals[p.id];
+  p.costs.food = m ? { saver: m.simple * 2, comfort: Math.round(m.simple + m.two / 2), treat: m.simple + m.two } : { saver: null, comfort: null, treat: null };
+  p.costs.foodCity = m?.city ?? null;
+  if (rooms[p.id]) p.costs.room = rooms[p.id];
+}
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/places.json', JSON.stringify(places, drop, 1));
 console.log(places.length, 'places,', places.reduce((n, p) => n + p.stops.length, 0), 'stops:', places.map((p) => p.id).join(' '));

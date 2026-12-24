@@ -1,0 +1,15 @@
+{
+ "note": "Numbeo, rupees: a meal at a simple restaurant, and a three course meal for two at a mid-range one. Read in December 2026. A place without a page of its own uses the nearest city that has one.",
+ "delhi": { "city": "Delhi", "simple": 375, "two": 2000 },
+ "agra": { "city": "Agra", "simple": 300, "two": 1500 },
+ "amritsar": { "city": "Amritsar", "simple": 200, "two": 1200 },
+ "rishikesh": { "city": "Dehradun", "simple": 300, "two": 1125 },
+ "varanasi": { "city": "Varanasi", "simple": 170, "two": 1000 },
+ "jaipur": { "city": "Jaipur", "simple": 350, "two": 1200 },
+ "jaisalmer": { "city": "Jodhpur", "simple": 225, "two": 600 },
+ "udaipur": { "city": "Udaipur", "simple": 250, "two": 1650 },
+ "bhuj": { "city": "Rajkot", "simple": 200, "two": 1350 },
+ "mumbai": { "city": "Mumbai", "simple": 500, "two": 2250 },
+ "goa": { "city": "Panaji", "simple": 300, "two": 1500 },
+ "kochi": { "city": "Kochi", "simple": 135, "two": 900 }
+}

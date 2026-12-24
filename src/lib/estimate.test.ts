@@ -25,10 +25,10 @@ const stop = (id: string, lat: number, lon: number, cost: number | null, time: S
 const place = (id: string, lat: number, lon: number, room: number | null, stops: Stop[] = []): Place => ({
   id, name: id, hindi: 'क', local: null, localLang: null, state: 'X', lat, lon, elevationM: 1,
   rail: { station: `${id} Jn`, code: 'XX', lat, lon, roadKm: 0 },
-  onward: { mode: 'auto', to: 'town', km: 3, minutes: 10, cost: 60, source: 'https://a.b/c' },
+  onward: { mode: 'auto', to: 'town', km: 3, minutes: 10, cost: 60, source: 'https://a.b/c', foodCity: null },
   air: { airport: `${id} airport`, code: 'XXX', roadKm: 20 },
   season: { best: '', lateDecember: '', source: '' },
-  costs: { room: { saver: room, comfort: room && room * 2, treat: null }, food: { saver: 300, comfort: 600, treat: 1200 }, local: { saver: null, comfort: null, treat: null }, source: 'https://a.b/c' },
+  costs: { room: { saver: room, comfort: room && room * 2, treat: null }, food: { saver: 300, comfort: 600, treat: 1200 }, local: { saver: null, comfort: null, treat: null }, source: 'https://a.b/c', foodCity: null },
   stops,
 });
 const mumbai = place('mumbai', 18.94, 72.84, 1000, [stop('fort', 18.93, 72.83, 50, 'morning'), stop('cafe', 18.931, 72.831, 200, 'midday'), stop('sea', 18.95, 72.82, 0, 'evening'), stop('shut', 18.94, 72.83, 10, 'morning', 'Saturday')]);

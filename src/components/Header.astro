@@ -4,18 +4,25 @@ interface Props {
   overScene?: boolean;
 }
 const { overScene = false } = Astro.props;
-const here = Astro.url.pathname.replace(/\/$/, '');
-const links = [
+// On a phone the first two sit in the top bar and the other three in the bottom corner. All five open the planning page.
+const ways = [
+  { href: to('/plan#cost'), label: 'By cost' },
+  { href: to('/plan#destination'), label: 'By destination' },
+];
+const rest = [
   { href: to('/plan'), label: 'Plan' },
-  { href: to('/trips'), label: 'Trips' },
-  { href: to('/costs'), label: 'Prices' },
+  { href: to('/plan#trips'), label: 'Trips' },
+  { href: to('/plan#prices'), label: 'Prices' },
 ];
 ---
 
 <header class:list={['site', { over: overScene }]}>
   <a class="name" href={to('/')}>Elves' Vacation</a>
-  <nav aria-label="Site">
-    {links.map((l) => <a href={l.href} aria-current={here === l.href ? 'page' : undefined}>{l.label}</a>)}
+  <nav class="ways" aria-label="Start planning">
+    {ways.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <nav class="rest" aria-label="Site">
+    {rest.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
 </header>
 
@@ -23,11 +30,22 @@ const links = [
   .site { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding: 0.6rem var(--gutter); }
   .site.over { position: absolute; inset: 0 0 auto; z-index: 20; }
   .name { font: 400 1.6rem/1.2 var(--display); text-decoration: none; padding: 0.4rem 0; }
-  nav { display: flex; gap: 1.4rem; }
-  nav a { text-decoration: none; font-weight: 600; padding: 0.65rem 0; }
-  nav a:hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
-  @media (max-width: 640px) {
-    .name { font-size: 1.35rem; }
-    nav { gap: 1rem; font-size: 0.95rem; }
+  nav a { text-decoration: none; font-weight: 600; }
+  .ways { display: none; }
+  .rest { display: flex; gap: 1.4rem; }
+  .rest a { padding: 0.65rem 0; }
+  .rest a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+  @media (max-width: 760px) {
+    .site { padding: 0.45rem 0.75rem; gap: 0 0.5rem; }
+    .site.over { position: fixed; }
+    :global(.dusk) .site.over .name { color: #fff; }
+    .name { font-size: clamp(1.1rem, 4.9vw, 1.35rem); }
+    .ways { display: flex; gap: 0.4rem; }
+    .ways a { display: grid; place-items: center; min-height: 44px; padding: 0 0.7rem; border-radius: 6px; background: var(--coach); color: #fff; font-size: 0.95rem; }
+    .ways a:last-child { background: var(--red); }
+    .rest { position: fixed; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 30; gap: 0; background: var(--led-back); color: var(--led); border-radius: 8px; box-shadow: 0 0 0 3px #2b3345; }
+    .rest a { display: grid; place-items: center; min-width: 4rem; min-height: 46px; padding: 0 0.8rem; }
+    .rest a:focus-visible { outline-color: var(--led); outline-offset: -5px; }
   }
+  @media print { .site { display: none; } }
 </style>

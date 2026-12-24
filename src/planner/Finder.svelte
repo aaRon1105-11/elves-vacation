@@ -1,17 +1,30 @@
-<!-- Two ways in: by cost, or by destination. Both share one form and one map. -->
+<!-- The planning desk: one map, and the ways to use it. The home page shows the first two; the planning page shows all four. -->
 <script lang="ts">
   import { onMount } from 'svelte';
   import IndiaMap, { type Dot } from './IndiaMap.svelte';
   import { cities, known, places } from '../lib/data';
-  import { estimate, node, rupees, signal } from '../lib/estimate';
+  import { estimate, node, price, rupees, signal } from '../lib/estimate';
   import { bestOrder, distance } from '../lib/geo';
+  import { to } from '../lib/link';
   import { ready } from '../lib/ready';
   import { hours, isoToday, keepBasics, plainBasics, savedBasics, STYLES, TRAVELS, wishLink } from '../lib/show';
   import { journeyBetween } from '../lib/travel';
-  import { makeTrip, type Wish } from '../lib/trip';
-  import type { Point } from '../lib/types';
+  import { dateOf, makeTrip, showDate, type Wish } from '../lib/trip';
+  import type { Point, Trip } from '../lib/types';
 
-  let mode = $state<'cost' | 'destination'>('cost');
+  interface Props { full?: boolean; saved?: Trip[]; onforget?: (id: string) => void }
+  let { full = false, saved = [], onforget }: Props = $props();
+
+  const TABS = [
+    ['cost', 'By cost', 'What fits my budget?'],
+    ['destination', 'By destination', 'I know where I want to go'],
+    ['trips', 'Trips', 'Ready-made, and your own'],
+    ['prices', 'Prices', 'What a day costs in each place'],
+  ] as const;
+  type Mode = (typeof TABS)[number][0];
+  const tabs = $derived(full ? TABS : TABS.slice(0, 2));
+
+  let mode = $state<Mode>('cost');
   let basics = $state(plainBasics());
   let most = $state(8);
   let open = $state<string | null>(null);
@@ -22,7 +35,8 @@
 
   const readHash = () => {
     const h = location.hash.slice(1);
-    if (h === 'cost' || h === 'destination') mode = h;
+    const tab = tabs.find(([id]) => id === h);
+    if (tab) mode = tab[0];
   };
   onMount(() => {
     basics = savedBasics();
@@ -34,32 +48,42 @@
     return () => { removeEventListener('hashchange', readHash); removeEventListener('elves:basics', heard); };
   });
   $effect(() => { if (loaded) keepBasics($state.snapshot(basics)); });
+  // The planning page keeps the open tab in its address, and shows the price sources under Prices.
+  $effect(() => {
+    if (!full || !loaded) return;
+    const main = document.getElementById('main')!;
+    main.dataset.plan = mode;
+    if (location.hash !== `#${mode}` && (location.hash || mode !== 'cost')) history.replaceState(null, '', `#${mode}`);
+    return () => { delete main.dataset.plan; };
+  });
 
   const starts = [...cities, ...places.filter((p) => !known.cities.has(p.id))].sort((a, b) => a.name.localeCompare(b.name));
   const home = $derived(node(basics.from, known)!);
   const people = $derived(Math.min(40, Math.max(1, Math.round(basics.people) || 1)));
   const budget = $derived(Math.max(0, basics.budget || 0));
   const start = $derived(basics.start || isoToday(14));
+  const label = (list: [string, string][], v: string) => (list.find(([id]) => id === v)?.[1] ?? '').replace(/^./, (c) => c.toLowerCase());
 
   function wishFor(list: { place: string; nights: number }[], name?: string): Wish {
     return { ...$state.snapshot(basics), people, budget, start, name, stays: $state.snapshot(list), fill: true };
   }
   const costOf = (w: Wish) => { const t = makeTrip(w, known); return { total: estimate(t, known).total, days: t.days.length }; };
 
-  // By cost: each ready-made trip and each single place, cheapest first.
+  // By cost: each ready-made trip and each single place, cheapest first. Trips: only the ready-made ones, in their own order.
   const options = $derived.by(() => {
-    if (mode !== 'cost') return [];
-    const single = places.filter((p) => p.id !== basics.from && !ready.some((r) => r.stays.length === 1 && r.stays[0].place === p.id))
+    if (mode !== 'cost' && mode !== 'trips') return [];
+    const single = mode === 'trips' ? [] : places.filter((p) => p.id !== basics.from && !ready.some((r) => r.stays.length === 1 && r.stays[0].place === p.id))
       .map((p) => ({ id: p.id, name: p.name, line: `Two nights in ${p.name}, ${p.state}.`, stays: [{ place: p.id, nights: 2 }] }));
-    return [...ready, ...single].map((o) => {
+    const all = [...ready, ...single].map((o) => {
       const wish = wishFor(o.stays, 'from' in o ? o.name : undefined);
       const c = costOf(wish);
       return { ...o, ...c, wish, light: signal(c.total, budget) };
-    }).filter((o) => o.days <= most).sort((a, b) => a.total - b.total);
+    });
+    return mode === 'trips' ? all : all.filter((o) => o.days <= most).sort((a, b) => a.total - b.total);
   });
   const fits = $derived(options.filter((o) => o.light !== 'stop'));
   const nearly = $derived(options.filter((o) => o.light === 'stop').slice(0, fits.length ? 3 : 6));
-  const shown = $derived([...fits, ...nearly]);
+  const shown = $derived(mode === 'trips' ? options : [...fits, ...nearly]);
   const picked = $derived(shown.find((o) => o.id === open) ?? shown[0]);
 
   // By destination: nearest first from where you are.
@@ -70,8 +94,18 @@
   const listed = $derived(nearby.filter(({ p }) => `${p.name} ${p.state} ${p.hindi}`.toLowerCase().includes(find.trim().toLowerCase())));
   const mine = $derived(stays.length ? costOf(wishFor(stays)) : null);
 
+  // Prices: one person's share of a room, plus a day of food.
+  const daily = $derived.by(() => {
+    const rows = places.map((p) => {
+      const room = price(p, 'room', basics.style, known), food = price(p, 'food', basics.style, known);
+      return { p, room: room.value / 2, food: food.value, total: room.value / 2 + food.value, average: room.average || food.average };
+    }).sort((a, b) => a.total - b.total);
+    return rows.map((r, i) => ({ ...r, tone: (['go', 'caution', 'stop'] as const)[Math.floor((i / rows.length) * 3)] }));
+  });
+  const dearest = $derived(Math.max(1, ...daily.map((r) => r.total)));
+
   function toggle(id: string) {
-    if (mode === 'cost') { mode = 'destination'; stays = []; }
+    if (mode !== 'destination') { mode = 'destination'; stays = []; }
     stays = stays.some((s) => s.place === id) ? stays.filter((s) => s.place !== id) : [...stays, { place: id, nights: 2 }];
   }
   function shortest() {
@@ -93,25 +127,27 @@
     );
   }
 
-  const active = $derived(mode === 'cost' ? (picked?.stays ?? []) : stays);
+  const active = $derived(mode === 'destination' ? stays : mode === 'prices' ? [] : (picked?.stays ?? []));
   const routePts = $derived.by<Point[]>(() => {
     const pts = active.map((s) => known.places.get(s.place)!);
     if (!pts.length) return [];
     return basics.from === pts[0].id ? pts : [home, ...pts];
   });
-  const others = $derived(mode === 'cost' ? ready.filter((r) => r.id !== picked?.id && r.stays.length > 1).map((r) => r.stays.map((s) => known.places.get(s.place) as Point)) : []);
+  const others = $derived(mode === 'cost' || mode === 'trips' ? ready.filter((r) => r.id !== picked?.id && r.stays.length > 1).map((r) => r.stays.map((s) => known.places.get(s.place) as Point)) : []);
   const dots = $derived.by<Dot[]>(() => {
     const list: Dot[] = places.map((p) => {
       const at = active.findIndex((s) => s.place === p.id);
       const best = options.find((o) => o.stays.some((s) => s.place === p.id));
-      return { id: p.id, name: p.name, lat: p.lat, lon: p.lon, order: at < 0 ? undefined : at + 1, tone: mode === 'cost' ? (best?.light ?? 'stop') : undefined };
+      const tone = mode === 'cost' ? (best?.light ?? 'stop') : mode === 'prices' ? daily.find((r) => r.p.id === p.id)?.tone : undefined;
+      return { id: p.id, name: p.name, lat: p.lat, lon: p.lon, order: at < 0 ? undefined : at + 1, tone, lit: mode === 'prices' && open === p.id };
     });
-    if (!known.places.has(home.id)) list.push({ id: home.id, name: home.name, lat: home.lat, lon: home.lon, faint: true });
+    if (!known.places.has(home.id) && mode !== 'prices') list.push({ id: home.id, name: home.name, lat: home.lat, lon: home.lon, faint: true });
     return list;
   });
   function pick(id: string) {
     if (!known.places.has(id)) return;
-    if (mode === 'cost') {
+    if (mode === 'prices') { open = id; document.getElementById(`day-${id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (mode !== 'destination') {
       const o = shown.find((x) => x.stays.some((s) => s.place === id));
       if (o) { open = o.id; return; }
     }
@@ -119,37 +155,73 @@
   }
 </script>
 
-<div class="finder">
+<div class="finder" class:full>
   <span id="cost"></span><span id="destination"></span>
-  <div class="counters" role="radiogroup" aria-label="How do you want to plan?">
-    <label class:on={mode === 'cost'}><input type="radio" name="mode" value="cost" bind:group={mode} /><strong>By cost</strong><span>What fits my budget?</span></label>
-    <label class:on={mode === 'destination'}><input type="radio" name="mode" value="destination" bind:group={mode} /><strong>By destination</strong><span>I know where I want to go</span></label>
+  <div class="counters" role="radiogroup" aria-label="How do you want to plan?" style="--tabs: {tabs.length}">
+    {#each tabs as [id, name, note]}
+      <label class:on={mode === id}><input type="radio" name="mode" value={id} bind:group={mode} /><strong>{name}</strong><span>{note}</span></label>
+    {/each}
   </div>
 
   <div class="desk">
     <div class="form">
-      <div class="fields">
-        <label class="wide">Starting from
-          <span class="row">
-            <select bind:value={basics.from}>{#each starts as c}<option value={c.id}>{c.name}</option>{/each}</select>
-            <button type="button" class="text" onclick={locate}>Use my location</button>
-          </span>
-        </label>
-        {#if where}<p class="where" role="status">{where}</p>{/if}
-        <label>Budget for everyone, ₹<input type="number" min="0" step="500" inputmode="numeric" bind:value={basics.budget} /></label>
-        <label>People<input type="number" min="1" max="40" inputmode="numeric" bind:value={basics.people} /></label>
-        <label>Leaving on<input type="date" min={isoToday()} bind:value={basics.start} /></label>
-        {#if mode === 'cost'}<label>Days, at most<input type="number" min="2" max="15" inputmode="numeric" bind:value={most} /></label>{/if}
-        <label>Rooms and food<select bind:value={basics.style}>{#each STYLES as [v, t]}<option value={v}>{t}</option>{/each}</select></label>
-        <label>Long journeys by<select bind:value={basics.travel}>{#each TRAVELS as [v, t]}<option value={v}>{t}</option>{/each}</select></label>
-      </div>
+      {#if full && saved.length && mode !== 'trips' && mode !== 'prices'}
+        <p class="again">Carry on with <a href={to(`/plan#my=${saved[0].id}`)}>{saved[0].name}</a></p>
+      {/if}
 
-      {#if mode === 'cost'}
-        <p class="answer" aria-live="polite">
-          {#if fits.length}{fits.length} {fits.length === 1 ? 'trip fits' : 'trips fit'} {rupees(budget)} for {people}, starting from {home.name}.
-          {:else}Nothing fits {rupees(budget)} yet. These come closest.{/if}
-        </p>
-        <ul class="results">
+      {#if mode === 'prices'}
+        <div class="fields">
+          <label>Rooms and food<select bind:value={basics.style}>{#each STYLES as [v, t]}<option value={v}>{t}</option>{/each}</select></label>
+        </div>
+        <p class="answer">A day for one person: half a room, and food.</p>
+        <ul class="days">
+          {#each daily as r (r.p.id)}
+            <li id="day-{r.p.id}" class:open={open === r.p.id}><button type="button" onclick={() => (open = r.p.id)}>
+              <span class="what">{r.p.name}<small>Room {rupees(r.room)}, food {rupees(r.food)}{r.average ? ', partly our average' : ''}</small></span>
+              <b>{rupees(r.total)}</b><i class={r.tone} style="width: {(r.total / dearest) * 100}%"></i>
+            </button></li>
+          {/each}
+        </ul>
+      {:else}
+        <div class="fields">
+          <label class="wide">Starting from
+            <span class="row">
+              <select bind:value={basics.from}>{#each starts as c}<option value={c.id}>{c.name}</option>{/each}</select>
+              <button type="button" class="text" onclick={locate}>Use my location</button>
+            </span>
+          </label>
+          {#if where}<p class="where" role="status">{where}</p>{/if}
+          <label>Budget for everyone, ₹<input type="number" min="0" step="500" inputmode="numeric" bind:value={basics.budget} /></label>
+          {#if mode === 'cost'}<label>Days, at most<input type="number" min="2" max="15" inputmode="numeric" bind:value={most} /></label>
+          {:else}<label>People<input type="number" min="1" max="40" inputmode="numeric" bind:value={basics.people} /></label>{/if}
+        </div>
+        <details class="rest">
+          <summary>{people} {people === 1 ? 'person' : 'people'}, leaving {showDate(dateOf({ start }, 0))}, {label(TRAVELS, basics.travel)} <u>Change</u></summary>
+          <div class="fields">
+            {#if mode === 'cost'}<label>People<input type="number" min="1" max="40" inputmode="numeric" bind:value={basics.people} /></label>{/if}
+            <label>Leaving on<input type="date" min={isoToday()} bind:value={basics.start} /></label>
+            <label>Rooms and food<select bind:value={basics.style}>{#each STYLES as [v, t]}<option value={v}>{t}</option>{/each}</select></label>
+            <label>Long journeys by<select bind:value={basics.travel}>{#each TRAVELS as [v, t]}<option value={v}>{t}</option>{/each}</select></label>
+          </div>
+        </details>
+      {/if}
+
+      {#if mode === 'trips' && saved.length}
+        <h2>Your trips on this device</h2>
+        <ul class="saved">{#each saved as t (t.id)}
+          <li><a href={to(`/plan#my=${t.id}`)}>{t.name}</a><span>{showDate(dateOf(t, 0))}, {t.days.length} days, {rupees(estimate(t, known).total)}</span><button type="button" class="text" aria-label="Delete {t.name}" onclick={() => onforget?.(t.id)}>Delete</button></li>
+        {/each}</ul>
+        <h2>Ready-made trips</h2>
+      {/if}
+
+      {#if mode === 'cost' || mode === 'trips'}
+        {#if mode === 'cost'}
+          <p class="answer" aria-live="polite">
+            {#if fits.length}{fits.length} {fits.length === 1 ? 'trip fits' : 'trips fit'} {rupees(budget)} for {people}, starting from {home.name}.
+            {:else}Nothing fits {rupees(budget)} yet. These come closest.{/if}
+          </p>
+        {/if}
+        <ul class="results" class:led={mode === 'trips'}>
           {#each shown as o (o.id)}
             <li class:open={picked?.id === o.id}>
               <button type="button" class="pick" aria-expanded={picked?.id === o.id} onclick={() => (open = o.id)}>
@@ -163,7 +235,7 @@
             </li>
           {/each}
         </ul>
-      {:else}
+      {:else if mode === 'destination'}
         {#if stays.length}
           <ol class="stays">
             {#each stays as s, i (s.place)}
@@ -201,9 +273,11 @@
     </div>
 
     <div class="sheet">
-      <IndiaMap {dots} route={routePts} {others} onpick={pick} label="Map of places. Choose one to see its trip." />
+      <IndiaMap {dots} route={routePts} {others} onpick={pick} label={mode === 'prices' ? 'Map of day costs. Choose a place to see its price.' : 'Map of places. Choose one to see its trip.'} />
       {#if mode === 'cost'}
         <p class="key"><i class="lamp go"></i>Fits <i class="lamp caution"></i>Just fits <i class="lamp stop"></i>Over budget</p>
+      {:else if mode === 'prices'}
+        <p class="key"><i class="lamp go"></i>Cheaper day <i class="lamp caution"></i>In between <i class="lamp stop"></i>Dearer day</p>
       {/if}
     </div>
   </div>
@@ -212,7 +286,7 @@
 <style>
   .finder { max-width: var(--wide); margin-inline: auto; position: relative; }
   .finder > span { position: absolute; top: -1rem; }
-  .counters { display: grid; grid-template-columns: 1fr 1fr; }
+  .counters { display: grid; grid-template-columns: repeat(var(--tabs), 1fr); }
   .counters label { display: grid; padding: 0.9rem 1.25rem 0.8rem; background: var(--wall-deep); cursor: pointer; border-radius: 10px 10px 0 0; position: relative; }
   .counters label.on { background: var(--paper); }
   .counters strong { font: 400 var(--size-h3)/1.2 var(--display); }
@@ -232,6 +306,31 @@
   .lamp.caution { background: var(--caution); }
   .lamp.stop { background: var(--stop); }
   .answer { font-weight: 600; }
+  .again a { font-weight: 700; }
+  .form h2 { font-size: var(--size-h3); margin-top: 0.4rem; }
+  .rest summary { cursor: pointer; padding: 0.5rem 0; }
+  .rest u { font-weight: 600; margin-left: 0.4rem; }
+  .rest .fields { padding-top: 0.6rem; }
+  .saved li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; padding: 0.3rem 0; border-top: 1px solid #dbe3df; }
+  .saved a { font-weight: 700; padding: 0.5rem 0; }
+  .saved span { font-size: var(--size-small); }
+  .saved .text { margin-left: auto; }
+  .days li + li { border-top: 1px solid #dbe3df; }
+  .days li.open { background: #fff4cf; }
+  .days button { position: relative; display: flex; align-items: center; gap: 1rem; width: 100%; min-height: 56px; padding: 0.45rem 0.6rem 0.7rem; border: 0; background: none; text-align: left; }
+  .days button:hover { background: #fff4cf; }
+  .days b { font-variant-numeric: tabular-nums; }
+  .days i { position: absolute; left: 0.6rem; bottom: 0; height: 5px; max-width: calc(100% - 1.2rem); background: var(--go); }
+  .days i.caution { background: var(--caution); }
+  .days i.stop { background: var(--stop); }
+  /* Ready-made trips are listed like the display over a platform. */
+  .led { background: var(--led-back); color: var(--led); border-radius: 6px; box-shadow: 0 0 0 5px #2b3345; margin: 5px; }
+  .results.led { max-height: none; border: 0; }
+  .results.led li + li { border-color: #3b2f14; }
+  .results.led li.open, .led .pick:hover { background: #2b210c; }
+  .led .lamp { box-shadow: none; }
+  .led .more p { color: #e8c98c; }
+  .led .pick:focus-visible { outline-color: var(--led); outline-offset: -4px; }
   ul, ol { list-style: none; margin: 0; padding: 0; }
   .results, .places { max-height: 32rem; overflow: auto; border-block: 1px solid #b9c4c0; }
   .results li + li, .places li + li { border-top: 1px solid #dbe3df; }
@@ -259,11 +358,24 @@
   .key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; font-size: var(--size-small); margin-top: 0.6rem; }
   .key .lamp:not(:first-child) { margin-left: 0.6rem; }
   @media (max-width: 860px) {
-    .desk { grid-template-columns: minmax(0, 1fr); }
     .results, .places { max-height: none; }
-    .sheet { position: static; margin: 0.4rem; padding: 0.6rem; order: -1; }
-    .counters label { padding: 0.75rem 0.9rem; }
     .counters strong { font-size: 1.25rem; }
     .counters span { font-size: var(--size-small); line-height: 1.3; }
+    .counters label { padding: 0.75rem 0.9rem; }
+    .desk { grid-template-columns: minmax(0, 1fr); }
+    .sheet { position: static; margin: 0.4rem; padding: 0.6rem; order: -1; }
+  }
+  /* Phone: like the home page, the picture stays on top and the details scroll under it. */
+  @media (max-width: 760px) {
+    .finder { display: flex; flex-direction: column; }
+    .desk { display: contents; }
+    .sheet { order: -1; align-self: stretch; position: sticky; top: 0; z-index: 5; height: 41vh; height: 41svh; margin: 0; padding: 0.3rem 0.5rem 0.4rem; border-radius: 0; background: var(--wall); display: grid; grid-template-rows: minmax(0, 1fr) auto; box-shadow: 0 3px 0 var(--ink); }
+    .key { margin: 0.2rem 0 0; justify-content: center; gap: 0.45rem; }
+    .key .lamp { width: 13px; height: 13px; box-shadow: 0 0 0 2px var(--ink); }
+    .counters { background: var(--wall); padding-top: 0.6rem; }
+    .counters label { padding: 0.55rem 0.3rem; border-radius: 8px 8px 0 0; text-align: center; place-content: center; min-height: 54px; }
+    .counters strong { font-size: 1.02rem; line-height: 1.15; }
+    .counters span { display: none; }
+    .form { background: var(--paper); padding: 1.1rem 0.9rem 5.5rem; }
   }
 </style>

@@ -13,7 +13,7 @@
   import { notices } from '../lib/notices';
   import { decodeTrip, encodeTrip, removeTrip, savedTrips, saveTrip } from '../lib/share';
   import { readWish } from '../lib/show';
-  import { byTime, dateOf, makeTrip, showDate, uid } from '../lib/trip';
+  import { byTime, makeTrip, uid } from '../lib/trip';
   import type { Point, Trip } from '../lib/types';
 
   let trip = $state<Trip | null>(null);
@@ -108,7 +108,7 @@
       <div class="acts">
         <button type="button" class="plate" onclick={share}>Share</button>
         <button type="button" class="plate quiet" onclick={() => print()}>Print ticket</button>
-        <a class="plate quiet" href={to('/plan#all')}>All trips</a>
+        <a class="plate quiet" href={to('/plan#trips')}>All trips</a>
       </div>
     </div>
     <Coaches {trip} {est} {day} {light} onday={(i) => (day = i)} ondropstop={drop} onadd={addDay} />
@@ -132,15 +132,7 @@
   <div class="start">
     <h1>Plan a trip</h1>
     {#if message}<p class="message" role="status">{message}</p>{/if}
-    {#if saved.length}
-      <section class="saved">
-        <h2>Your trips on this device</h2>
-        <ul>{#each saved as t (t.id)}
-          <li><a href={to(`/plan#my=${t.id}`)}>{t.name}</a><span>{showDate(dateOf(t, 0))}, {t.days.length} days, {rupees(estimate(t, known).total)}</span><button type="button" aria-label="Delete {t.name}" onclick={() => forget(t.id)}>Delete</button></li>
-        {/each}</ul>
-      </section>
-    {/if}
-    <Finder />
+    <Finder full {saved} onforget={forget} />
   </div>
 {/if}
 
@@ -160,15 +152,13 @@
   .paper { background: var(--paper); border-radius: 8px; padding: 1.4rem; }
   .side { display: grid; gap: 1.4rem; }
   .start { padding: 1rem clamp(0.6rem, 4vw, 3.5rem) 4rem; }
-  .start h1, .saved, .start .message { max-width: var(--wide); margin: 0 auto 1.4rem; }
-  .saved h2 { font-size: var(--size-h3); }
-  .saved ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
-  .saved li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; padding: 0.3rem 0; border-top: 1px solid #a9c5b9; }
-  .saved a { font-weight: 700; padding: 0.6rem 0; }
-  .saved button { margin-left: auto; min-height: 44px; border: 0; background: none; text-decoration: underline; }
+  .start h1, .start .message { max-width: var(--wide); margin: 0 auto 1.4rem; }
   @media (max-width: 760px) {
     .desk { grid-template-columns: minmax(0, 1fr); padding: 0.6rem 0.6rem 0; }
     .paper { padding: 1.1rem 0.9rem; }
+    .start { padding: 0; }
+    .start h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .planner { padding-bottom: 5rem; }
     .title { padding-bottom: 0.7rem; }
     .title input { font-size: 1.6rem; }
     .acts .plate { padding: 0.5rem 0.85rem; min-height: 44px; }

@@ -5,6 +5,7 @@
   import Ways from './Ways.svelte';
   import { known } from '../lib/data';
   import { node } from '../lib/estimate';
+  import { to } from '../lib/link';
   import { plainBasics, savedBasics, wishLink } from '../lib/show';
   import { usual, waysBetween, type By } from '../lib/travel';
 
@@ -27,7 +28,7 @@
 <Board {place} />
 <p class="line">{line}</p>
 {#if ways.length}
-  <p class="from"><b>From {home.name}</b> <a href="#destination">Change</a></p>
+  <p class="from"><b>From {home.name}</b> <a href={to('/plan#destination')}>Change</a></p>
   <Ways {ways} chosen={by} people={basics.people} onchoose={(b) => (picked = b)} />
 {:else}<p class="from"><b>You are already here.</b></p>{/if}
 <a class="plate" href={wishLink({ ...basics, travel, stays: [{ place: id, nights: 2 }], fill: true })}>Plan two nights in {place.name}</a>

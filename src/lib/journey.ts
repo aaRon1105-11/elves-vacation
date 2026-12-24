@@ -52,15 +52,20 @@ export function startJourney(root: HTMLElement) {
   const phone = matchMedia(PHONE);
   const snow = makeSnow(canvas);
   const last = SCENES.length - 1;
-  let p = -1, running = false, unit = 1, half = 720, at = -1;
+  let p = -1, running = false, unit = 1, half = 720, at = -1, size = '';
 
   /** On a computer the Himalaya is the top of the page, so this part starts one scene later. */
   const first = () => (phone.matches ? 0 : 1);
+  /** A phone reports a new window size whenever its address bar slides away. Only a real change of the picture counts. */
   const measure = () => {
+    const now = `${stage.clientWidth} ${stage.clientHeight}`;
+    if (now === size) return false;
+    size = now;
     unit = root.querySelector('.world')!.clientHeight / 900;
     half = stage.clientWidth / 2 / unit;
     stage.style.setProperty('--u', `${unit}px`);
     snow.measure();
+    return true;
   };
   const target = () => {
     const box = root.getBoundingClientRect();
@@ -113,6 +118,7 @@ export function startJourney(root: HTMLElement) {
     stage.style.setProperty('--snow', String(clamp(1.3 - p * 1.6, 0, 1)));
     stage.classList.toggle('dark', p > 5.55);
     root.classList.toggle('dark', p > 5.55);
+    document.documentElement.classList.toggle('dusk', p > 5.55);
     const i = clamp(Math.round(p), first(), last);
     if (i !== at) arrive(i);
   }
@@ -156,5 +162,5 @@ export function startJourney(root: HTMLElement) {
   addEventListener('scroll', wake, { passive: true });
   swipe.addEventListener('scroll', wake, { passive: true });
   document.addEventListener('visibilitychange', wake);
-  addEventListener('resize', () => { measure(); draw(); wake(); });
+  addEventListener('resize', () => { if (measure()) { draw(); wake(); } });
 }
